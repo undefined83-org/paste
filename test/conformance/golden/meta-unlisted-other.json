@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "text/plain; charset=utf-8",
+      "created_at": "<TS>",
+      "expires_at": "<TS>",
+      "filename": "log.txt",
+      "id": "<P_unl>",
+      "kind": "text",
+      "language": "text",
+      "owner": "<alice>",
+      "protected": false,
+      "raw_url": "<BASE>/<P_unl>/raw",
+      "size": 26,
+      "url": "<BASE>/<P_unl>",
+      "visibility": "unlisted"
+    }
+  }
+}

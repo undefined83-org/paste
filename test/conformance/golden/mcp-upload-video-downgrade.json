@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "id": "<n>",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "<BASE>/<M_notvid>",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "content_type": "image/png",
+          "created_at": "<TS>",
+          "id": "<M_notvid>",
+          "kind": "file",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<M_notvid>/raw",
+          "size": 70,
+          "url": "<BASE>/<M_notvid>",
+          "visibility": "unlisted"
+        }
+      }
+    }
+  }
+}

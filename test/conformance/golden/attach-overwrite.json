@@ -1,0 +1,16 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "text/plain",
+      "created_at": "<TS>",
+      "name": "second.txt",
+      "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990",
+      "size": 2,
+      "url": "<BASE>/<P_pub>/files/second.txt"
+    }
+  }
+}

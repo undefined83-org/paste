@@ -1,0 +1,11 @@
+{
+  "status": 410,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "error": "paste expired"
+    }
+  }
+}

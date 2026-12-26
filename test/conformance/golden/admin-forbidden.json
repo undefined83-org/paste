@@ -1,0 +1,11 @@
+{
+  "status": 403,
+  "headers": {
+    "content-type": "text/plain; charset=utf-8",
+    "content-length": "26",
+    "x-content-type-options": "nosniff"
+  },
+  "body": {
+    "text": "forbidden: admin required\n"
+  }
+}

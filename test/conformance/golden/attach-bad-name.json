@@ -1,0 +1,11 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "error": "attachment name must match [a-z0-9][a-z0-9._-]*"
+    }
+  }
+}

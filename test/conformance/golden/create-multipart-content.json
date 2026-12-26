@@ -1,0 +1,22 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "text/csv; charset=utf-8",
+      "created_at": "<TS>",
+      "filename": "f.csv",
+      "id": "<P_mptext>",
+      "kind": "text",
+      "language": "csv",
+      "owner": "<alice>",
+      "protected": false,
+      "raw_url": "<BASE>/<P_mptext>/raw",
+      "size": 12,
+      "url": "<BASE>/<P_mptext>",
+      "visibility": "unlisted"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "active": false,
+      "created_at": "<TS>",
+      "deactivated_at": "<TS>",
+      "id": "local:<bob>",
+      "is_admin": false,
+      "source": "local",
+      "username": "<bob>"
+    }
+  }
+}

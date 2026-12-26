@@ -1,0 +1,7 @@
+{
+  "status": 400,
+  "headers": {
+    "x-slug-reason": "slug \"api\" is reserved"
+  },
+  "body": null
+}

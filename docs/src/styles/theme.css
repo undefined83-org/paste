@@ -1,0 +1,64 @@
+/* theme.css — Paste's brand values for the shared token contract.
+ *
+ * The two blocks marked "verbatim" are design-system v0.6.1
+ * tokens/themes/paste.css, aesthetic `ia` (the one the app uses), with the
+ * selectors changed to Starlight's data-theme attribute. The derived block fills
+ * contract names that theme leaves to semantic.css's neutral fallbacks (cool
+ * greys), by mixing Paste's own values, so the docs stay on the warm palette.
+ * Load order: semantic.css, then this file. */
+
+/* verbatim: [data-aesthetic='ia'] */
+:root {
+	--color-bg: #fbfaf7;
+	--color-surface: #ffffff;
+	--color-text: #15130f;
+	--color-text-muted: #6a655c;
+	--color-text-subtle: #9a948a;
+	--color-border: #e7e3da;
+	--color-hairline: #efece4;
+	--color-accent: #c14a1f;
+	--color-accent-contrast: #ffffff;
+	--color-code-text: #1a1814;
+	--color-code-bg: #f3f0e8;
+	--color-tag-bg: #f0ece2;
+	--color-tag-text: #5b554a;
+	--shadow: 0 1px 0 #ece8de;
+
+	--font-serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+	--font-sans: 'Inter Tight', 'Inter', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+	--font-title: var(--font-serif);
+	--title-weight: 600;
+	--title-track: -0.02em;
+	--radius-control: 4px;
+}
+
+/* verbatim: [data-aesthetic='ia'][data-theme='dark'] */
+[data-theme='dark'] {
+	--color-bg: #15130f;
+	--color-surface: #1c1a15;
+	--color-text: #f3efe5;
+	--color-text-muted: #a39c8d;
+	--color-text-subtle: #6e685c;
+	--color-border: #2a261f;
+	--color-hairline: #23201a;
+	--color-accent: #e0673c;
+	--color-accent-contrast: #15130f;
+	--color-code-text: #f3efe5;
+	--color-code-bg: #23201a;
+	--color-tag-bg: #26221b;
+	--color-tag-text: #bcb4a3;
+	--shadow: 0 1px 0 #0f0d09;
+}
+
+/* derived: names the Paste theme does not set, mixed from its own values. */
+:root,
+[data-theme='dark'] {
+	--color-bg-alt: color-mix(in srgb, var(--color-bg) 96%, var(--color-text));
+	--color-surface-2: var(--color-code-bg);
+	--color-surface-3: var(--color-tag-bg);
+	--color-text-faint: var(--color-text-subtle);
+	--color-border-strong: color-mix(in srgb, var(--color-border) 70%, var(--color-text));
+	--color-link: var(--color-accent);
+	--radius-md: var(--radius-control);
+}

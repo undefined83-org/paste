@@ -1,0 +1,430 @@
+{
+ "maxUploadBytes": 524288000,
+ "categories": [
+  {
+   "id": "image",
+   "caps": {
+    "maxBytes": 52428800,
+    "maxPixels": 100000000
+   },
+   "timeoutSec": 120,
+   "pairs": [
+    {
+     "from": "png",
+     "to": "jpeg",
+     "label": "PNG \u2192 JPEG",
+     "ext": "jpg",
+     "mime": "image/jpeg",
+     "lossy": true,
+     "accept": [
+      "image/png"
+     ],
+     "options": {
+      "quality": 85
+     },
+     "predict": {
+      "kind": "browser-encode"
+     }
+    },
+    {
+     "from": "png",
+     "to": "webp",
+     "label": "PNG \u2192 WebP",
+     "ext": "webp",
+     "mime": "image/webp",
+     "lossy": true,
+     "accept": [
+      "image/png"
+     ],
+     "options": {
+      "quality": 80
+     },
+     "predict": {
+      "kind": "browser-encode"
+     }
+    },
+    {
+     "from": "jpeg",
+     "to": "png",
+     "label": "JPEG \u2192 PNG",
+     "ext": "png",
+     "mime": "image/png",
+     "lossy": false,
+     "accept": [
+      "image/jpeg"
+     ],
+     "options": {},
+     "predict": {
+      "kind": "browser-encode"
+     }
+    },
+    {
+     "from": "jpeg",
+     "to": "webp",
+     "label": "JPEG \u2192 WebP",
+     "ext": "webp",
+     "mime": "image/webp",
+     "lossy": true,
+     "accept": [
+      "image/jpeg"
+     ],
+     "options": {
+      "quality": 80
+     },
+     "predict": {
+      "kind": "browser-encode"
+     }
+    },
+    {
+     "from": "webp",
+     "to": "jpeg",
+     "label": "WebP \u2192 JPEG",
+     "ext": "jpg",
+     "mime": "image/jpeg",
+     "lossy": true,
+     "accept": [
+      "image/webp"
+     ],
+     "options": {
+      "quality": 85
+     },
+     "predict": {
+      "kind": "browser-encode"
+     }
+    },
+    {
+     "from": "webp",
+     "to": "png",
+     "label": "WebP \u2192 PNG",
+     "ext": "png",
+     "mime": "image/png",
+     "lossy": false,
+     "accept": [
+      "image/webp"
+     ],
+     "options": {},
+     "predict": {
+      "kind": "browser-encode"
+     }
+    },
+    {
+     "from": "gif",
+     "to": "jpeg",
+     "label": "GIF \u2192 JPEG",
+     "ext": "jpg",
+     "mime": "image/jpeg",
+     "lossy": true,
+     "accept": [
+      "image/gif"
+     ],
+     "options": {
+      "quality": 85,
+      "frame": "first"
+     },
+     "predict": {
+      "kind": "browser-encode"
+     }
+    },
+    {
+     "from": "gif",
+     "to": "png",
+     "label": "GIF \u2192 PNG",
+     "ext": "png",
+     "mime": "image/png",
+     "lossy": false,
+     "accept": [
+      "image/gif"
+     ],
+     "options": {
+      "frame": "first"
+     },
+     "predict": {
+      "kind": "browser-encode"
+     }
+    },
+    {
+     "from": "gif",
+     "to": "webp",
+     "label": "GIF \u2192 WebP",
+     "ext": "webp",
+     "mime": "image/webp",
+     "lossy": true,
+     "accept": [
+      "image/gif"
+     ],
+     "options": {
+      "quality": 80,
+      "frame": "first"
+     },
+     "predict": {
+      "kind": "browser-encode"
+     }
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "caps": {
+    "maxBytes": 524288000,
+    "maxSeconds": 10800
+   },
+   "timeoutSec": 1200,
+   "pairs": [
+    {
+     "from": "audio",
+     "to": "mp3",
+     "label": "Audio \u2192 MP3",
+     "ext": "mp3",
+     "mime": "audio/mpeg",
+     "lossy": true,
+     "accept": [
+      "audio/*"
+     ],
+     "options": {
+      "bitrateKbps": 192
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 192
+     }
+    },
+    {
+     "from": "video",
+     "to": "mp3",
+     "label": "Video sound \u2192 MP3",
+     "ext": "mp3",
+     "mime": "audio/mpeg",
+     "lossy": true,
+     "accept": [
+      "video/*"
+     ],
+     "options": {
+      "bitrateKbps": 192
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 192
+     }
+    },
+    {
+     "from": "audio",
+     "to": "aac",
+     "label": "Audio \u2192 AAC",
+     "ext": "m4a",
+     "mime": "audio/mp4",
+     "lossy": true,
+     "accept": [
+      "audio/*"
+     ],
+     "options": {
+      "bitrateKbps": 160
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 160
+     }
+    },
+    {
+     "from": "video",
+     "to": "aac",
+     "label": "Video sound \u2192 AAC",
+     "ext": "m4a",
+     "mime": "audio/mp4",
+     "lossy": true,
+     "accept": [
+      "video/*"
+     ],
+     "options": {
+      "bitrateKbps": 160
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 160
+     }
+    },
+    {
+     "from": "audio",
+     "to": "opus",
+     "label": "Audio \u2192 Opus",
+     "ext": "opus",
+     "mime": "audio/ogg",
+     "lossy": true,
+     "accept": [
+      "audio/*"
+     ],
+     "options": {
+      "bitrateKbps": 128
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 128
+     }
+    },
+    {
+     "from": "video",
+     "to": "opus",
+     "label": "Video sound \u2192 Opus",
+     "ext": "opus",
+     "mime": "audio/ogg",
+     "lossy": true,
+     "accept": [
+      "video/*"
+     ],
+     "options": {
+      "bitrateKbps": 128
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 128
+     }
+    },
+    {
+     "from": "audio",
+     "to": "flac",
+     "label": "Audio \u2192 FLAC",
+     "ext": "flac",
+     "mime": "audio/flac",
+     "lossy": false,
+     "accept": [
+      "audio/*"
+     ],
+     "options": {
+      "compressionLevel": 5
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 900
+     }
+    },
+    {
+     "from": "video",
+     "to": "flac",
+     "label": "Video sound \u2192 FLAC",
+     "ext": "flac",
+     "mime": "audio/flac",
+     "lossy": false,
+     "accept": [
+      "video/*"
+     ],
+     "options": {
+      "compressionLevel": 5
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 900
+     }
+    },
+    {
+     "from": "audio",
+     "to": "wav",
+     "label": "Audio \u2192 WAV",
+     "ext": "wav",
+     "mime": "audio/wav",
+     "lossy": false,
+     "accept": [
+      "audio/*"
+     ],
+     "options": {
+      "sampleFormat": "s16"
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 1411
+     }
+    },
+    {
+     "from": "video",
+     "to": "wav",
+     "label": "Video sound \u2192 WAV",
+     "ext": "wav",
+     "mime": "audio/wav",
+     "lossy": false,
+     "accept": [
+      "video/*"
+     ],
+     "options": {
+      "sampleFormat": "s16"
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 1411
+     }
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "caps": {
+    "maxBytes": 419430400
+   },
+   "timeoutSec": 3600,
+   "pairs": [
+    {
+     "from": "video",
+     "to": "h264",
+     "label": "Video \u2192 H.264 MP4",
+     "ext": "mp4",
+     "mime": "video/mp4",
+     "lossy": true,
+     "accept": [
+      "video/*"
+     ],
+     "options": {
+      "crf": 22,
+      "maxSide": 1920,
+      "audioKbps": 160
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 2500
+     }
+    },
+    {
+     "from": "gif",
+     "to": "mp4",
+     "label": "GIF \u2192 MP4",
+     "ext": "mp4",
+     "mime": "video/mp4",
+     "lossy": true,
+     "accept": [
+      "image/gif"
+     ],
+     "options": {
+      "crf": 23,
+      "maxrateKbps": 1500
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 1500
+     }
+    },
+    {
+     "from": "mp4",
+     "to": "gif",
+     "label": "MP4 \u2192 GIF",
+     "ext": "gif",
+     "mime": "image/gif",
+     "lossy": true,
+     "accept": [
+      "video/mp4",
+      "video/quicktime",
+      "video/x-m4v"
+     ],
+     "options": {
+      "fps": 12,
+      "maxWidth": 480,
+      "loop": true
+     },
+     "predict": {
+      "kind": "bitrate",
+      "kbps": 2500
+     },
+     "caps": {
+      "maxSeconds": 30,
+      "maxWidth": 480
+     }
+    }
+   ]
+  }
+ ]
+}

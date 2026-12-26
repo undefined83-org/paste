@@ -1,0 +1,17 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+docs/
+data/
+*.sqlite
+*.sqlite3
+*.db
+README.md
+node_modules/
+build/
+.svelte-kit/
+frontend/
+tmp/
+test/

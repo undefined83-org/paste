@@ -1,0 +1,68 @@
+---
+title: Quickstart
+description: Run Paste on your machine and publish a first paste.
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+This runs Paste locally in "open mode": no sign-in, everything allowed. It needs Node 22 and
+about two minutes.
+
+<Steps>
+
+1. Clone the repository and install the dependencies.
+
+   ```sh
+   git clone https://github.com/undefined83-org/paste.git
+   cd paste
+   npm ci
+   ```
+
+   `better-sqlite3` downloads a prebuilt binary; if it has to compile, it needs Python, make
+   and a C++ compiler.
+
+2. Start the development server.
+
+   ```sh
+   DATA_DIR=./data SESSION_SECRET=$(openssl rand -hex 32) npm run dev
+   ```
+
+   `SESSION_SECRET` must be at least 32 bytes, even here. The log warns that OAuth is off:
+   that is open mode, and it is expected.
+
+3. Open `http://localhost:5173`, type some text, and select **Publish**.
+
+   You land on the paste's page. Its URL ends in an 8-character ID, such as
+   `/aB3dE6gH`.
+
+4. Read it back from a terminal.
+
+   ```sh
+   curl http://localhost:5173/aB3dE6gH/raw
+   ```
+
+</Steps>
+
+## Run it the way production does
+
+The production build listens on port 8080:
+
+```sh
+npm run build
+DATA_DIR=./data SESSION_SECRET=$(openssl rand -hex 32) npm start
+```
+
+Or with Docker:
+
+```sh
+cp .env.example .env    # fill in SESSION_SECRET, and GITLAB_* for sign-in
+docker compose up -d    # http://localhost:8080
+```
+
+## Next steps
+
+- Turn on GitLab sign-in: [GitLab sign-in](/integrations/gitlab-sign-in/).
+- Publish from a script: [Publish from a script](/using/publish-from-a-script/).
+- Every setting: [Configuration reference](/reference/configuration/).

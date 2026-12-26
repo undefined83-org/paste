@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "text/plain; charset=utf-8",
+    "content-length": "78",
+    "content-disposition": "attachment; filename=notes.md",
+    "cache-control": "private, no-cache",
+    "etag": "\"<P_pub>.<sha16>.78\"",
+    "x-content-type-options": "nosniff"
+  },
+  "body": {
+    "text": "# Conformance\n\nHello **world** <word>\n\n![shot](attachment://shot.png)\n"
+  }
+}

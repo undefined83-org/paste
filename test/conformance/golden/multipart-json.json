@@ -1,0 +1,21 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "application/json",
+      "created_at": "<TS>",
+      "filename": "data.json",
+      "id": "<P_json>",
+      "kind": "file",
+      "owner": "<alice>",
+      "protected": false,
+      "raw_url": "<BASE>/<P_json>/raw",
+      "size": 7,
+      "url": "<BASE>/<P_json>",
+      "visibility": "unlisted"
+    }
+  }
+}

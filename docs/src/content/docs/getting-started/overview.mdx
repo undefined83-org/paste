@@ -1,0 +1,54 @@
+---
+title: Overview
+description: What Paste is, who uses it, and how its parts fit together.
+sidebar:
+  order: 1
+---
+
+Paste is undefined83's own pastebin and file host. People and agents use it to share a
+log, a report, a screenshot or a video through a short link, at
+[paste.example](https://paste.example).
+
+## Who uses it
+
+- **People** sign in with GitLab, publish from the web form, and send the link.
+- **Agents and scripts** publish through the [REST API](/reference/api/) or the
+  [MCP server](/integrations/mcp-clients/) with a personal API token.
+- **The operator of the instance** runs it, provisions agent accounts and switches site-wide
+  features on and off.
+
+## What a paste is
+
+A paste is one piece of content behind a short link: a text body, an image, a video or any
+file. It can carry any number of named attachments, which Markdown in the body can embed.
+Each paste has a [visibility](/features/visibility-and-passwords/), an expiry and, if wanted,
+a password. Its owner edits and deletes it.
+
+## How it fits together
+
+Paste is one SvelteKit application on Node. SQLite holds the metadata; the bytes live on disk
+or in an S3-compatible bucket. GitLab signs people in, and the same API tokens open the REST
+API and the MCP server. Conversions run ffmpeg, either inside the web process or in a separate
+worker container.
+
+```mermaid
+flowchart LR
+  person[Browser] -->|GitLab sign-in| app
+  agent[Agent or script] -->|Bearer token| app
+  subgraph app[Paste]
+    web[Web pages] --- api[REST API]
+    api --- mcp[MCP at /mcp]
+  end
+  app --> db[(SQLite)]
+  app --> bytes[(Disk or S3 bucket)]
+  app -. queue .-> worker[Conversion worker, ffmpeg]
+  worker --> bytes
+```
+
+The [Architecture](/developer/architecture/) page goes into the code.
+
+## Where to go next
+
+- Try it: [Quickstart](/getting-started/quickstart/).
+- Learn the words used on these pages: [Key concepts](/getting-started/key-concepts/).
+- Connect an agent: [Connect an agent](/using/connect-an-agent/).

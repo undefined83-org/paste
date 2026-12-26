@@ -1,0 +1,11 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "error": "invalid visibility \"nope\" (want public|unlisted|private)"
+    }
+  }
+}

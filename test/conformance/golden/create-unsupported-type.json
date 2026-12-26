@@ -1,0 +1,11 @@
+{
+  "status": 415,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "error": "unsupported Content-Type"
+    }
+  }
+}

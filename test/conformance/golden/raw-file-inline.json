@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/octet-stream",
+    "content-length": "5",
+    "content-disposition": "inline",
+    "cache-control": "private, no-cache",
+    "etag": "\"<P_bin>.<sha16>.5\"",
+    "x-content-type-options": "nosniff"
+  },
+  "body": {
+    "sha256": "ff5d8507b6a72bee2debce2c0054798deaccdc5d8a1b945b6280ce8aa9cba52e",
+    "length": 5
+  }
+}

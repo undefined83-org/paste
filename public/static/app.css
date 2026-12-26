@@ -1,0 +1,5162 @@
+/* Editorial aesthetic — paste.example
+ *
+ * Tokens come from the design handoff (Source Serif 4 headings, Inter
+ * Tight body, JetBrains Mono code). Light is the default; dark applies
+ * automatically via `prefers-color-scheme` and can be forced either way
+ * by `data-theme="light|dark"` on <html> (set by the theme toggle).
+ */
+
+:root {
+  /* Editorial · light */
+  --color-bg: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-text: #15130f;
+  --color-text-muted: #6a655c;
+  --color-text-subtle: #9a948a;
+  --color-border: #e7e3da;
+  --color-hairline: #efece4;
+  --color-accent: #c14a1f;
+  --color-accent-contrast: #ffffff;
+  --color-code-text: #1a1814;
+  --color-code-bg: #f3f0e8;
+  --color-tag-bg: #f0ece2;
+  --color-tag-text: #5b554a;
+  --color-danger: #b3361a;
+  --color-danger-text: #9b2f22;
+  --color-danger-soft: rgba(195, 58, 42, 0.07);
+  --color-danger-border: rgba(195, 58, 42, 0.22);
+  --color-warning-text: #b07b18;
+  --color-warning-soft: rgba(180, 120, 20, 0.07);
+  --color-warning-border: rgba(180, 120, 20, 0.22);
+  --color-success: #3b8a4d;
+  --color-success-text: #2c7a3f;
+  --shadow-lg: 0 30px 60px -16px rgba(20, 14, 4, 0.35),
+                   0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 14px 30px -12px rgba(20, 14, 4, 0.22);
+  --shadow: 0 1px 0 #ece8de;
+  --radius-md: 4px;
+
+  --font-sans: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI",
+         Roboto, sans-serif;
+  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman",
+         serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular,
+         Consolas, monospace;
+}
+
+/* Dark — applied automatically when system asks for it, unless the user
+   has explicitly chosen light via the toggle (data-theme="light"). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #15130f;
+    --color-surface: #1c1a15;
+    --color-text: #f3efe5;
+    --color-text-muted: #a39c8d;
+    --color-text-subtle: #6e685c;
+    --color-border: #2a261f;
+    --color-hairline: #23201a;
+    --color-accent: #e0673c;
+    --color-accent-contrast: #15130f;
+    --color-code-text: #f3efe5;
+    --color-code-bg: #23201a;
+    --color-tag-bg: #26221b;
+    --color-tag-text: #bcb4a3;
+    --color-danger: #e0673c;
+    --color-danger-text: #f0a294;
+    --color-danger-soft: rgba(195, 58, 42, 0.10);
+    --color-danger-border: rgba(195, 58, 42, 0.35);
+    --color-warning-text: #e6c178;
+    --color-warning-soft: rgba(224, 160, 40, 0.10);
+    --color-warning-border: rgba(224, 160, 40, 0.30);
+    --color-success: #6db07d;
+    --color-success-text: #7fd99a;
+    --shadow-lg: 0 32px 80px -16px rgba(0, 0, 0, 0.7),
+                     0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-md: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+    --shadow: 0 1px 0 #0f0d09;
+  }
+}
+/* Explicit override, in either direction. Wins over the media query. */
+html[data-theme="dark"] {
+  --color-bg: #15130f;
+  --color-surface: #1c1a15;
+  --color-text: #f3efe5;
+  --color-text-muted: #a39c8d;
+  --color-text-subtle: #6e685c;
+  --color-border: #2a261f;
+  --color-hairline: #23201a;
+  --color-accent: #e0673c;
+  --color-accent-contrast: #15130f;
+  --color-code-text: #f3efe5;
+  --color-code-bg: #23201a;
+  --color-tag-bg: #26221b;
+  --color-tag-text: #bcb4a3;
+  --color-danger: #e0673c;
+  --color-danger-text: #f0a294;
+  --color-danger-soft: rgba(195, 58, 42, 0.10);
+  --color-danger-border: rgba(195, 58, 42, 0.35);
+  --color-warning-text: #e6c178;
+  --color-warning-soft: rgba(224, 160, 40, 0.10);
+  --color-warning-border: rgba(224, 160, 40, 0.30);
+  --color-success: #6db07d;
+  --color-success-text: #7fd99a;
+  --shadow-lg: 0 32px 80px -16px rgba(0, 0, 0, 0.7),
+                   0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+  --shadow: 0 1px 0 #0f0d09;
+}
+html[data-theme="light"] {
+  --color-bg: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-text: #15130f;
+  --color-text-muted: #6a655c;
+  --color-text-subtle: #9a948a;
+  --color-border: #e7e3da;
+  --color-hairline: #efece4;
+  --color-accent: #c14a1f;
+  --color-accent-contrast: #ffffff;
+  --color-code-text: #1a1814;
+  --color-code-bg: #f3f0e8;
+  --color-tag-bg: #f0ece2;
+  --color-tag-text: #5b554a;
+  --color-danger: #b3361a;
+  --color-danger-text: #9b2f22;
+  --color-danger-soft: rgba(195, 58, 42, 0.07);
+  --color-danger-border: rgba(195, 58, 42, 0.22);
+  --color-warning-text: #b07b18;
+  --color-warning-soft: rgba(180, 120, 20, 0.07);
+  --color-warning-border: rgba(180, 120, 20, 0.22);
+  --color-success: #3b8a4d;
+  --color-success-text: #2c7a3f;
+  --shadow-lg: 0 30px 60px -16px rgba(20, 14, 4, 0.35),
+                   0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 14px 30px -12px rgba(20, 14, 4, 0.22);
+  --shadow: 0 1px 0 #ece8de;
+}
+
+* { box-sizing: border-box; }
+/* Make the `hidden` attribute survive layout rules like `display: flex`
+   on the same element — needed for the rail toggle (the collapsed strip
+   has display:flex which would otherwise outrank the UA `[hidden]`
+   rule and leave the strip visible alongside the expanded body). */
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ───────── Top nav ───────── */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 52px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--color-hairline);
+  background: var(--color-surface);
+}
+/* Mobile topbar is rendered alongside the desktop one but hidden by
+   default; the ≤480 px breakpoint flips the visibility. */
+.topbar-mobile { display: none; }
+.tabbar-mobile { display: none; }
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+.brand-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+}
+.brand-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.brand-host {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-subtle);
+}
+
+.topbar .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topbar-desktop .actions { margin-left: auto; }
+.topbar .actions .editing {
+  font-size: 12px;
+  color: var(--color-text-subtle);
+}
+
+/* Mode label in the topbar — paste-shared.jsx::PasteNav shows just
+   "Editing" (muted, 12 px) in place of the actions on Create/Edit
+   pages. Sits between the search bar and the avatar. */
+.nav-mode {
+  font-size: 12px;
+  color: var(--color-text-subtle);
+  font-family: var(--font-sans);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+/* Active-state accent under the avatar when the settings rail is open —
+   echoes paste-view.jsx::PasteViewWithSettings's "avatar shown in active
+   state" tab marker. */
+.avatar[aria-expanded="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+.avatar.lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 26px;
+  border: 1px solid var(--color-hairline);
+}
+.avatar.sm {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-hairline);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+.theme-toggle:hover { color: var(--color-text); border-color: var(--color-border); }
+.theme-toggle svg { display: block; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  html:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
+
+/* ───────── Buttons ───────── */
+
+.btn,
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.005em;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+}
+.btn:hover { background: var(--color-code-bg); }
+
+.btn.primary {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+  font-weight: 600;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+.btn.primary:hover { background: var(--color-accent); filter: brightness(1.05); }
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+.btn.ghost:hover { background: var(--color-code-bg); }
+
+.btn.danger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-danger);
+}
+.btn.danger:hover { background: var(--color-code-bg); }
+
+.btn.small {
+  font-size: 11.5px;
+  padding: 5px 10px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+.icon-btn:hover { color: var(--color-text); border-color: var(--color-hairline); }
+
+.link {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ───────── Page shell ───────── */
+
+main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+footer { display: none; } /* footer was retired with the redesign */
+
+/* Eyebrow text (small caps, used above titles). */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+}
+
+/* Rail label (small caps, sidebar section headings). */
+.rail-label {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.rail-label.top { margin-top: 22px; }
+
+/* Hint (small low-contrast helper text). */
+.hint {
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  letter-spacing: 0.02em;
+}
+
+/* ───────── Two-column layouts (Create + View) ───────── */
+
+.shell {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  flex: 1;
+  min-height: 0;
+}
+.shell.rail-collapsed { grid-template-columns: 56px 1fr; }
+/* Transition only after JS has applied the persisted localStorage
+   state. Otherwise the first paint shows the server default (open)
+   and the class-flip to .rail-collapsed animates visibly to the
+   user's actual choice on every reload. .ready is set in app.js
+   on rAF after syncRail.
+   Easing curve mirrors paste-view.jsx::RAIL_EASING (macOS/iOS
+   sliding-panel curve). 280ms reads decisive without feeling abrupt. */
+.shell.ready { transition: grid-template-columns 280ms cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* Rail is the positioning context for the two stacked state layers
+   (collapsed strip + expanded body) and the persistent toggle. Both
+   layers render simultaneously and cross-fade; one is layered on top
+   of the other via `position: absolute; inset: 0`. The rail itself
+   has overflow:hidden so the wider expanded layer doesn't bleed out
+   while the column animates 56 ↔ 320 px. Per paste-view.jsx in the
+   whFcftrAElgrQERskmIU9g bundle — fixes the "drift" caused by
+   React's old swap-trees-in-place behaviour. */
+.rail {
+  position: relative;
+  min-height: 0;
+  border-right: 1px solid var(--color-hairline);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+/* Persistent toggle wrapper. Pinned at top-left and rendered outside
+   both state layers, so the button never moves during the cross-fade
+   — no teleport from "left of strip" to "left of body". */
+.rail-toggle-wrap {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  z-index: 3;
+}
+
+.rail-body {
+  /* Layer A: the expanded state. Always rendered; visibility driven
+     by opacity + pointer-events from the .rail-collapsed class on the
+     ancestor .shell. The 320px width is pinned so labels/selects/
+     radios don't reflow mid-animation — the .rail's overflow:hidden
+     clips the surplus.
+     56px top clears the persistent toggle; 32px bottom gives the
+     last form field room to breathe (rail-foot is gone per the
+     dEUNv7Rk bundle). */
+  position: absolute;
+  inset: 0;
+  width: 320px;
+  padding: 56px 22px 32px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  /* default state: rail is open → body visible */
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition: opacity 220ms ease 80ms,
+              transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.shell.rail-collapsed .rail-body {
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+  transition: opacity 140ms ease,
+              transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* Rail toggle — borderless icon button. The single button lives in
+   .rail-toggle-wrap (absolute, top:16 left:12) and never moves; only
+   its panel-fill rect toggles opacity to reflect open/collapsed. */
+.rail-toggle-btn {
+  width: 32px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 120ms ease, color 120ms ease;
+}
+.rail-toggle-btn:hover {
+  background: var(--color-code-bg);
+  color: var(--color-text);
+}
+.rail-toggle-btn .panel-icon { display: block; }
+/* The left strip of the panel icon is tinted when the rail is open
+   (signalling "panel populated") and hollow when collapsed. Same
+   shape in both states — only the fill rect's opacity changes. */
+.shell.rail-collapsed .rail-toggle-btn { color: var(--color-text-muted); }
+.shell.rail-collapsed .rail-toggle-btn .panel-fill { opacity: 0; }
+
+/* Collapsed-state layer — second of the two cross-faded layers.
+   Just a vertical "Details"/"Settings" label per the new bundle's
+   CollapsedRail; the action buttons that used to live here moved to
+   the article header toolbar. The 56px width is pinned (not 100% of
+   the parent) so it doesn't widen mid-animation as the column grows. */
+.rail-collapsed-strip {
+  position: absolute;
+  inset: 0;
+  width: 56px;
+  padding-top: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* default state: rail is open → strip hidden */
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition: opacity 140ms ease,
+              transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.shell.rail-collapsed .rail-collapsed-strip {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition: opacity 200ms ease 100ms,
+              transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.quick-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-hairline);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.quick-btn:hover { color: var(--color-text); border-color: var(--color-border); }
+.quick-btn.expand {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.quick-btn.primary {
+  border: none;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.rail-foot {
+  /* Pinned to the bottom of the .rail-body flex column. Negative
+     horizontal/bottom margins eat the body padding so the border-top
+     rule runs the full rail width and the buttons sit flush against
+     the bottom edge. */
+  margin-top: auto;
+  margin-left: -22px;
+  margin-right: -22px;
+  margin-bottom: -18px;
+  border-top: 1px solid var(--color-hairline);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* When the rail is collapsed the entire .rail-body layer fades out
+   anyway (opacity + pointer-events), so this rule is belt-and-braces
+   — keeps the foot from rendering at all if a future redesign brings
+   the layers back into the flow. */
+.shell.rail-collapsed .rail-foot { display: none; }
+
+/* ───────── Visibility radio rows ───────── */
+
+.vis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vis-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.vis-row:hover { background: var(--color-code-bg); }
+.vis-row .icon-tile {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  border: 1px solid transparent;
+}
+.vis-row.active {
+  background: var(--color-code-bg);
+  border-color: var(--color-hairline);
+}
+.vis-row.active .icon-tile {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border-color: var(--color-hairline);
+}
+.vis-row .label-line {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.vis-row .label-line .label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+.vis-row.active .label-line .label { font-weight: 600; }
+.vis-row .label-line .desc {
+  font-size: 10.5px;
+  color: var(--color-text-subtle);
+}
+.vis-row .check {
+  color: var(--color-accent);
+  display: none;
+}
+.vis-row.active .check { display: inline-flex; }
+.vis-row input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ───────── Select field (look-alike for native select) ───────── */
+
+.select {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none' stroke='%236a655c' stroke-width='1.4' stroke-linecap='round'><path d='M2 4l3 3 3-3'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 30px;
+  cursor: pointer;
+}
+.select:focus { outline: none; border-color: var(--color-accent); }
+
+/* ───────── Short-link config ───────── */
+
+.short-link {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+}
+.segmented button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: calc(var(--radius-md) - 1px);
+  cursor: pointer;
+}
+.segmented button.active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--color-hairline);
+}
+.slug-field {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.slug-field .prefix {
+  padding: 8px 0 8px 10px;
+  color: var(--color-text-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.slug-field input,
+.slug-field .auto {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px 8px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+}
+/* Status pill that appears at the right of the slug field. JS toggles
+   data-state to switch palette: idle / checking / available / taken /
+   invalid. The five-state colour scheme matches the design spec. */
+.slug-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: var(--color-code-bg);
+  border-left: 1px solid var(--color-hairline);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+.slug-state[data-state="checking"] { color: var(--color-text-muted); }
+.slug-state[data-state="available"] { color: var(--color-success); }
+.slug-state[data-state="taken"],
+.slug-state[data-state="invalid"]  { color: var(--color-danger); }
+.slug-field.state-taken,
+.slug-field.state-invalid {
+  border-color: var(--color-danger);
+}
+.slug-field.state-available {
+  border-color: var(--color-success);
+}
+.slug-help[data-tone="error"]   { color: var(--color-danger); }
+.slug-help[data-tone="success"] { color: var(--color-success); }
+.slug-spinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.6px solid var(--color-hairline);
+  border-top-color: var(--color-text-muted);
+  animation: slug-spin 0.9s linear infinite;
+}
+@keyframes slug-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.slug-field .auto {
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.slug-field .auto .auto-stub {
+  letter-spacing: 0.15em;
+  border-bottom: 1px dashed var(--color-border);
+  padding-bottom: 1px;
+}
+.slug-field .auto .note { color: var(--color-text-subtle); }
+.slug-help {
+  font-size: 10.5px;
+  color: var(--color-text-subtle);
+  line-height: 1.5;
+}
+
+/* ───────── Create: editor column ───────── */
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-bg);
+}
+.editor-head {
+  padding: 28px 40px 14px;
+  border-bottom: 1px solid var(--color-hairline);
+  /* Grid (not flex) so the right column is content-sized and the
+     left column takes the rest. flex was being defeated by the
+     <input>'s intrinsic min-width — grid 1fr auto handles it
+     without needing min-width-0 plumbing. */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 20px;
+}
+.editor-head-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Save draft + Publish — primary editor actions promoted out of the
+   (now removed) rail-foot per paste-create.jsx in the dEUNv7Rk
+   design bundle. Sit aligned to the title's baseline (flex-end on
+   the head) with a small bottom nudge so they read as buttons, not
+   inline text. */
+.editor-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  flex-shrink: 0;
+}
+.editor-head-actions .btn.small {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.editor-head-actions .btn.primary.small {
+  padding: 5px 10px 5px 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+/* Inline shortcut hint inside the Publish button. Subtle pill that
+   sits flush with the button label — replaces the standalone "⌘ +
+   Enter to publish" hint that used to live in the editor-tabs bar. */
+.kbd-shortcut {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  font-weight: 500;
+}
+.editor-head .auto-save {
+  margin-bottom: 8px;
+}
+
+/* Mobile-only inline slug preview under the title.
+   Hidden on desktop — the slug field lives in the rail instead. */
+.slug-preview-m {
+  display: none;
+}
+.editor-head .title {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  padding: 0;
+  line-height: 1.2;
+}
+.editor-head .title::placeholder { color: var(--color-text-subtle); }
+
+.editor-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 36px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+.editor-tabs .spacer { flex: 1; }
+.editor-tabs .rule {
+  width: 1px;
+  height: 14px;
+  background: var(--color-hairline);
+  margin: 0 6px;
+}
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.mode-tab.active {
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+
+.editor-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.editor-body[data-view-mode="split"] {
+  grid-template-columns: 1fr 1fr;
+}
+.editor-body[data-view-mode="preview"] {
+  grid-template-columns: 1fr;
+}
+.editor-body[data-view-mode="write"]   .editor-preview { display: none; }
+.editor-body[data-view-mode="preview"] .editor-textarea { display: none; }
+
+.editor-textarea {
+  padding: 20px 32px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: none;
+  outline: none;
+  resize: none;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+.editor-preview {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-hairline);
+  min-width: 0;
+  overflow: hidden;
+}
+.editor-body[data-view-mode="preview"] .editor-preview { border-left: none; }
+.preview-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+}
+.preview-banner .spacer { flex: 1; }
+.preview-banner .hint { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-subtle); }
+.editor-preview .markdown-body {
+  flex: 1;
+  overflow: auto;
+  padding: 24px 32px;
+}
+
+.attachments {
+  border-top: 1px solid var(--color-hairline);
+  padding: 12px 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.attachments .label-hint { color: var(--color-text-subtle); font-size: 11px; }
+.attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 5px 10px 5px 5px;
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text);
+  cursor: default;
+}
+.attachment .att-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.attachment .att-meta { line-height: 1.2; }
+.attachment .att-meta .name { font-family: var(--font-mono); font-size: 11.5px; color: var(--color-text); }
+.attachment .att-meta .size { font-size: 10px; color: var(--color-text-subtle); font-family: var(--font-sans); }
+.attachment.input-wrap { cursor: pointer; padding: 5px 10px; }
+.attachment.input-wrap input[type="file"] { display: none; }
+
+.attach-add {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.attach-add:hover { color: var(--color-text); border-color: var(--color-border); background: var(--color-code-bg); }
+
+/* Mobile-only setting chips. Hidden on desktop — those settings live
+   in the rail. JS mirrors the <select> change into the rail's actual
+   form controls (radios for visibility, select for expires_in) so
+   submission is unchanged. */
+.attachments .m-chip { display: none; }
+
+/* Drag-hover affordance on the entire attachments strip. Background
+   uses --color-tag-bg which already shifts light↔dark so we don't need a
+   separate dark-mode override. */
+.attachments.dragover {
+  outline: 2px dashed var(--color-accent);
+  outline-offset: -2px;
+  background: var(--color-tag-bg);
+}
+
+/* Selected-file chip rendered when an attachment is picked. */
+.attach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 5px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text);
+  max-width: 320px;
+}
+.attach-chip .att-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.attach-chip .att-meta {
+  line-height: 1.2;
+  min-width: 0;
+}
+.attach-chip .att-meta .name {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+.attach-chip .att-meta .size {
+  font-size: 10px;
+  color: var(--color-text-subtle);
+  font-family: var(--font-sans);
+}
+.attach-chip .att-remove {
+  border: none;
+  background: transparent;
+  color: var(--color-text-subtle);
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.attach-chip .att-remove:hover { color: var(--color-danger); background: var(--color-code-bg); }
+
+/* ───────── View: article column ───────── */
+
+.article-shell {
+  overflow: auto;
+}
+.article-wrap {
+  /* 960px is the practical desktop reading width — fits ~95 chars
+     per line of mono code in the raw <pre> view, ~75 chars of body
+     prose in the rendered markdown view (still inside the
+     Robert-Bringhurst optimum band for readability). The earlier
+     720 px was the design canvas's hard-coded artboard width, which
+     felt cramped on a real 1080p+ monitor. */
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 56px 24px;
+}
+.article-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.article-eyebrow .sep { color: var(--color-text-subtle); }
+.article-eyebrow .strong { color: var(--color-text-muted); }
+.article-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  word-wrap: break-word;
+}
+.article-author-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+}
+.article-author-row .who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+.article-author-row .sep { color: var(--color-text-subtle); }
+
+/* Article-header action toolbar — mirrors paste-view.jsx::ArticleActions.
+   Sits below the author row with a hair rule above; always visible
+   regardless of rail collapsed/open state so actions are never hidden
+   behind cryptic icons in a narrow strip. */
+.article-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-hairline);
+}
+.article-actions .btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ───────── Attachments chip + strip ─────────
+   Two surfaces, per the doWBHhqLzWN design bundle:
+   1. .attachments-chip — small paperclip + count + caret pinned to
+      the right of the article eyebrow. Anchors to the strip below.
+   2. .attachments-strip — full media gallery at the *bottom* of the
+      article, after the body. Doesn't break reading flow; each tile
+      links to /{id}/files/{name}. */
+
+.attachments-chip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.attachments-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  margin-left: auto;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.attachments-chip:hover {
+  border-color: var(--color-accent);
+  background: var(--color-code-bg);
+}
+.attachments-chip .chevron { color: var(--color-text-subtle); opacity: 0.7; }
+.eyebrow-spacer { flex: 1; }
+.article-eyebrow { gap: 8px; }
+
+/* Popover that drops out of the chip on hover / focus / tap. Per the
+   design (AttachmentsPopover): 300 px wide, rounded card with soft
+   shadow, header / list / footer. Hidden by default; revealed on
+   hover and when the chip has been clicked once (data-open via JS,
+   so a tap on a touchscreen also reveals). */
+.attachments-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  width: 300px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-md) * 1.5);
+  box-shadow: 0 16px 36px -14px rgba(20, 14, 4, 0.25);
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  visibility: hidden;
+  transition: opacity 140ms ease, transform 140ms ease, visibility 0s linear 140ms;
+}
+.attachments-chip-wrap[data-open] .attachments-pop {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+.attachments-pop-head {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.attachments-pop-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.attachments-pop-meta {
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  font-weight: 500;
+}
+.attachments-pop-list {
+  padding: 6px;
+  max-height: 320px;
+  overflow: auto;
+}
+.attachments-pop-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: background 100ms ease;
+}
+.attachments-pop-row:hover { background: var(--color-code-bg); }
+.attachments-pop-row .pop-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.attachments-pop-row .pop-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.attachments-pop-row .pop-name {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.attachments-pop-row .pop-meta {
+  font-size: 10.5px;
+  color: var(--color-text-subtle);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.attachments-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-hairline);
+  background: var(--color-code-bg);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.attachments-pop-foot .pop-foot-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.attachments-pop-foot::after {
+  content: "↓ A";
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--color-text-subtle);
+}
+/* Hide popover on the phone breakpoint — chip becomes a plain
+   tap-to-jump link. The full strip is right below the article so
+   the popover preview adds noise on a small screen. */
+@media (max-width: 480px) {
+  .attachments-pop { display: none; }
+}
+
+.attachments-strip {
+  /* Lines up with .article-wrap / .article-body. */
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 56px 80px;
+  border-top: 1px solid var(--color-hairline);
+  scroll-margin-top: 70px; /* clear the topbar when jumping via #attachments */
+}
+.attachments-strip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.attachments-strip-label {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+.attachments-strip-total {
+  font-size: 11.5px;
+  color: var(--color-text-subtle);
+  font-family: var(--font-sans);
+}
+.attachments-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.attachments-tile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.attachments-tile:hover {
+  border-color: var(--color-border);
+  transform: translateY(-1px);
+}
+/* Preview area — fixed 100px tall, content centred. Matches the
+   design's AttachmentTile. */
+.attachments-tile .tile-preview {
+  position: relative;
+  height: 100px;
+  background: var(--color-code-bg);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.attachments-tile .tile-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.attachments-tile.kind-video .tile-media { background: #000; }
+.attachments-tile.kind-image .tile-media { background: var(--color-code-bg); }
+/* Play-button circle overlay on video tiles. */
+.attachments-tile .tile-play {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(20, 14, 4, 0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.attachments-tile.kind-file .tile-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-subtle);
+}
+.attachments-tile .tile-ext {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  max-width: 100%;
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.attachments-tile .tile-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.attachments-tile .tile-name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.attachments-tile .tile-size {
+  font-size: 10.5px;
+  color: var(--color-text-subtle);
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+}
+@media (max-width: 760px) {
+  .attachments-strip { padding: 18px 20px 40px; }
+}
+@media (max-width: 480px) {
+  /* Two-up on a phone; three is too cramped at 100px tile width. */
+  .attachments-strip-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .attachments-tile .tile-preview { height: 88px; }
+}
+
+/* ───────── Attachment viewer (lightbox) ─────────
+   One <dialog> reused for every media tile. JS swaps the <video> /
+   <img> in on open and clears the body on close so a paused video
+   stops buffering. Sized to fit the viewport with a comfortable
+   gutter; the player itself respects max-width / max-height so a
+   tall vertical phone recording isn't cropped. */
+.attachment-viewer {
+  /* True viewport-fill lightbox. Fills the screen so a high-res
+     screenshot is actually inspectable; the inner <img>/<video>
+     still object-fit:contain so portrait content keeps its aspect
+     ratio with bars on the sides.
+     It fills the *visible* viewport (dvh) and is pinned to all four
+     edges, never a bottom sheet: on iPhone Safari 100vh is taller than
+     the screen while the toolbars show, and a bottom-pinned 100vh sheet
+     put the close button above the screen (paste#24). */
+  background: #000;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: none;
+  color: #fff;
+}
+.attachment-viewer::before { content: none; }
+html.viewer-open,
+html.viewer-open body,
+html.viewer-open .article-shell { overflow: hidden; }
+.attachment-viewer::backdrop {
+  background: rgba(20, 14, 4, 0.55);
+  backdrop-filter: blur(2px);
+}
+.attachment-viewer .dialog-close {
+  position: absolute;
+  top: max(10px, calc(env(safe-area-inset-top) + 8px));
+  right: max(10px, calc(env(safe-area-inset-right) + 8px));
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: rgba(20, 14, 4, 0.45);
+  color: #fff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+.attachment-viewer .dialog-close:hover { background: rgba(20, 14, 4, 0.65); }
+.attachment-viewer .viewer-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  width: 100vw;
+  height: calc(100vh - 52px); /* leave room for footer */
+  height: calc(100dvh - 52px - env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.attachment-viewer .viewer-body video,
+.attachment-viewer .viewer-body img {
+  display: block;
+  max-width: 100vw;
+  max-height: calc(100vh - 52px);
+  max-height: calc(100dvh - 52px - env(safe-area-inset-bottom));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.attachment-viewer .viewer-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  height: calc(52px + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.attachment-viewer .viewer-name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.attachment-viewer .viewer-foot .btn.small {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* paste#14 (operator 2026-10-09): the viewer pages through the paste's images and videos,
+   with ‹ ›, arrow keys, a sideways swipe, a counter and a filmstrip of all of them at the
+   bottom (canvas option B); the attachments grid is a compact contact sheet (option C). */
+.attachment-viewer .viewer-body { position: relative; user-select: none; }
+.attachment-viewer:has(.v-strip) .viewer-body {
+  height: calc(100vh - 52px - 62px);
+  height: calc(100dvh - 52px - 62px - env(safe-area-inset-bottom));
+}
+.attachment-viewer:has(.v-strip) .viewer-body video,
+.attachment-viewer:has(.v-strip) .viewer-body img {
+  max-height: calc(100vh - 52px - 62px);
+  max-height: calc(100dvh - 52px - 62px - env(safe-area-inset-bottom));
+}
+.attachment-viewer .viewer-body img { -webkit-user-drag: none; }
+.v-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 64px; border: 0; border-radius: 10px;
+  background: rgba(20, 14, 4, 0.5); color: #fff; font-size: 34px; line-height: 1; cursor: pointer;
+}
+.v-nav:hover { background: rgba(20, 14, 4, 0.7); }
+.v-prev { left: max(12px, env(safe-area-inset-left)); }
+.v-next { right: max(12px, env(safe-area-inset-right)); }
+.v-count { font: 500 12.5px var(--font-mono); color: rgba(255, 255, 255, 0.7); white-space: nowrap; }
+.v-strip {
+  height: 62px; box-sizing: border-box; display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; padding: 8px 12px; background: rgba(0, 0, 0, 0.6); scrollbar-width: thin;
+}
+.v-thumb {
+  flex: none; width: 64px; height: 44px; padding: 0; border: 2px solid transparent; border-radius: 6px;
+  overflow: hidden; background: #222; cursor: pointer; opacity: 0.65; color: #fff;
+}
+.v-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-thumb-video { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 14px; }
+.v-thumb.on { border-color: var(--color-accent); opacity: 1; }
+@media (max-width: 720px) {
+  .v-nav { width: 36px; height: 52px; font-size: 28px; background: rgba(20, 14, 4, 0.35); }
+  .v-prev { left: 6px; }
+  .v-next { right: 6px; }
+  .v-thumb { width: 54px; height: 40px; }
+}
+/* C · contact sheet: image and video tiles are square and name-less (the viewer shows the
+   name); file tiles keep theirs. */
+.attachments-strip-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; align-items: start; }
+.attachments-tile.kind-image,
+.attachments-tile.kind-video { border-radius: 6px; }
+.attachments-tile.kind-image .tile-meta,
+.attachments-tile.kind-video .tile-meta { display: none; }
+.attachments-tile.kind-image .tile-preview,
+.attachments-tile.kind-video .tile-preview { aspect-ratio: 1; height: auto; }
+.attachments-tile.kind-image .tile-media,
+.attachments-tile.kind-video .tile-media { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 720px) {
+  .attachments-strip-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .attachments-tile.kind-image .tile-preview,
+  .attachments-tile.kind-video .tile-preview { height: auto; }
+}
+
+/* Vertical "Details" label inside the View page's collapsed left strip.
+   Replaces the icon-button toolbar — the strip is now just toggle +
+   label, with actions in the article-header toolbar. */
+.rail-collapsed-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+.article-body {
+  /* Matches .article-wrap so the header column lines up with the
+     body column. See the comment on .article-wrap for the width
+     choice. */
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 56px 80px;
+}
+
+/* Raw (non-markdown) source view */
+pre.code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--color-code-text);
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  overflow: auto;
+  max-height: 70vh;
+}
+pre.code code { white-space: pre; }
+
+/* Image attachment view */
+figure.image {
+  margin: 0;
+  text-align: center;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+figure.image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+/* Primary video paste: same chrome treatment as figure.image but
+   the player takes its natural aspect ratio. Captured by view.html
+   when .Paste.Kind == "video". */
+figure.video {
+  margin: 0;
+  text-align: center;
+  background: #000;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: 0;
+  overflow: hidden;
+}
+figure.video video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #000;
+}
+
+/* Inline video — markdown image references whose URL points at an
+   .mp4/.webm/.mov/.m4v file get rewritten to <video controls> by
+   render.MarkdownWithURLs (see rewriteVideoImages). Sit them in the
+   prose flow with the same constraint as <img>. */
+.markdown-body video {
+  /* Same 16:9 thumbnail framing as <img>. The <video controls> chrome
+     still shows scrub bar / fullscreen button so the user can play
+     in-line; tapping the surrounding frame doesn't open the lightbox
+     (handler is image-only — videos already have a built-in
+     fullscreen affordance). */
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  margin: 0 0 18px;
+  border-radius: 3px;
+}
+
+.binary {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ───────── View rail ───────── */
+
+.short-link-card {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.short-link-card .value {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.short-link-card .value .host { color: var(--color-text-subtle); }
+.short-link-card .value .slug { color: var(--color-accent); font-weight: 600; }
+.short-link-card .copy {
+  border: none;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-code-bg);
+  color: var(--color-text);
+  padding: 0 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+.short-link-card .copy:hover { background: var(--color-hairline); }
+/* The article-inline variant is hidden on desktop — the rail carries
+   the rendered version there. Mobile-only via the breakpoint. */
+.short-link-card.mobile-inline { display: none; }
+
+.short-link-stats {
+  font-size: 10.5px;
+  color: var(--color-text-subtle);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 12.5px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.action-row:hover { background: var(--color-code-bg); }
+.action-row .icon { color: var(--color-text-muted); display: inline-flex; }
+.action-row .label { flex: 1; }
+.action-row .row-hint {
+  color: var(--color-text-subtle);
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+}
+.action-row.danger { color: var(--color-danger); }
+.action-row.danger .icon { color: var(--color-danger); }
+
+.toc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc a {
+  display: block;
+  padding: 3px 0 3px 10px;
+  border-left: 2px solid var(--color-hairline);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.toc a.active,
+.toc a:hover { color: var(--color-text); border-left-color: var(--color-accent); font-weight: 600; }
+
+.meta-attachment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.meta-attachment .att-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.meta-attachment .name {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meta-attachment .meta { font-size: 10px; color: var(--color-text-subtle); margin-top: 2px; }
+
+/* Per-paste attachment list — multi-file siblings of the primary blob.
+   Each row is a styled link to /{id}/files/{name}; the visual is the
+   same chip used by .meta-attachment, just laid out as a stack. */
+.attachment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.attachment-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background 100ms ease;
+}
+.attachment-row:hover { background: var(--color-code-bg); }
+.attachment-row .att-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.attachment-row .att-meta { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.attachment-row .name {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.attachment-row .meta { font-size: 10px; color: var(--color-text-subtle); margin-top: 2px; }
+.attachment-total {
+  font-size: 10.5px;
+  color: var(--color-text-subtle);
+  font-family: var(--font-sans);
+  margin-top: 2px;
+  padding-left: 2px;
+}
+
+/* Contents — H2 anchors lifted from the rendered markdown body.
+   Mirrors paste-view.jsx::TocItem (E8Hh_5uQ bundle): 2px left rule
+   in hair, switching to --color-accent on the active item. font-weight
+   steps up + color goes ink on active. Active state is toggled by
+   the scroll-spy in app.js (IntersectionObserver over each H2). */
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.toc-item {
+  display: flex;
+  align-items: center;
+  padding: 3px 0 3px 10px;
+  border-left: 2px solid var(--color-hairline);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 400;
+  /* The H2 text can be long; let it ellipsize rather than wrap into
+     a 3-line bullet that fights the rail's column rhythm. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toc-item:hover { color: var(--color-text); }
+.toc-item.active {
+  border-left-color: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.meta-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.meta-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: 11.5px;
+}
+.meta-list .k {
+  color: var(--color-text-subtle);
+  letter-spacing: 0.06em;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.meta-list .v {
+  color: var(--color-text);
+  font-size: 12px;
+}
+.meta-list .v.mono { font-family: var(--font-mono); font-size: 11px; }
+
+/* ───────── Markdown rendered body (scoped) ───────── */
+
+.markdown-body {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+.markdown-body > :first-child { margin-top: 0; }
+.markdown-body > :last-child { margin-bottom: 0; }
+/* Belt-and-braces overflow guard for the markdown column. Children
+   like inline <code> and <a> already have overflow-wrap rules, but
+   any future element with a long unbroken token (a hash, a path)
+   will inherit anywhere here instead of pushing the layout. */
+.markdown-body { overflow-wrap: anywhere; word-break: normal; }
+/* Tables: keep the native table-layout algorithm on desktop so
+   columns distribute properly across the available width. The
+   mobile breakpoint (below) flips them to display:block + scroll. */
+.markdown-body table { max-width: 100%; }
+.markdown-body p { margin: 0 0 16px; }
+.markdown-body strong { font-weight: 700; color: var(--color-text); }
+.markdown-body em { font-style: italic; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3,
+.markdown-body h4, .markdown-body h5, .markdown-body h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 34px 0 14px;
+  line-height: 1.2;
+}
+.markdown-body h1 { font-size: 28px; }
+.markdown-body h2 { font-size: 22px; }
+.markdown-body h3 { font-size: 18px; }
+.markdown-body h4 { font-size: 16px; }
+.markdown-body a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  /* Same overflow guard as inline code — long URLs (link text or
+     href that goldmark auto-linked) need to wrap, not push. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.markdown-body a:hover { text-decoration-thickness: 2px; }
+.markdown-body ul, .markdown-body ol {
+  padding-left: 22px;
+  margin: 0 0 16px;
+}
+.markdown-body li { margin-bottom: 6px; }
+.markdown-body li > p { margin: 0 0 6px; }
+.markdown-body blockquote {
+  margin: 0 0 20px;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-text-muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--color-code-bg);
+  color: var(--color-accent);
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--color-hairline);
+  /* Long inline code (paths, IDs, URLs) must wrap on narrow screens
+     instead of pushing the article column past the viewport. Same
+     reasoning for the anchor rule below — without overflow-wrap a
+     single 60-char token can bust the layout on mobile. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.markdown-body pre {
+  margin: 0 0 18px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-code-bg);
+  overflow: hidden;
+  padding: 0;
+}
+.markdown-body pre code {
+  display: block;
+  background: none;
+  color: var(--color-code-text);
+  border: none;
+  border-radius: 0;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  overflow: auto;
+  white-space: pre;
+}
+.markdown-body img {
+  /* Thumbnail framing — 16:9 frame at column width, object-fit:contain
+     so tall portrait shots pillarbox with bars on the sides instead of
+     dominating the column. The markdown SOURCE stays spec-compliant
+     (![alt](url) still parses to <img> the same way) — this is just
+     CSS presentation of the rendered <img>. Click any thumbnail to
+     open the lightbox at viewport-fill size for the original aspect
+     ratio. */
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--color-code-bg);
+  border-radius: 3px;
+  margin: 0 0 18px;
+  cursor: zoom-in;
+}
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 24px 0;
+}
+.markdown-body table {
+  border-collapse: collapse;
+  margin: 0 0 18px;
+  font-size: 0.92em;
+  width: 100%;
+}
+.markdown-body th, .markdown-body td {
+  border: 1px solid var(--color-hairline);
+  padding: 6px 12px;
+}
+.markdown-body th {
+  background: var(--color-code-bg);
+  text-align: left;
+  font-weight: 600;
+}
+.markdown-body input[type="checkbox"] { margin-right: 6px; }
+.markdown-body del { color: var(--color-text-subtle); }
+
+/* ───────── Account / settings ───────── */
+
+.account-shell {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+.account-body { overflow: auto; }
+.account-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 36px 48px 80px;
+}
+.account-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.account-header .who {
+  flex: 1;
+  min-width: 0;
+}
+.account-header .name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+.account-header .who-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.account-header .who-row .handle { font-family: var(--font-mono); }
+.account-header .who-row .sep { color: var(--color-text-subtle); }
+
+.section {
+  margin-bottom: 8px;
+}
+.section.top { margin-top: 32px; }
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.section-head .subtitle {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  margin-top: 3px;
+}
+
+.field-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.field-list li {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-hairline);
+  align-items: center;
+}
+.field-list li:last-child { border-bottom: none; }
+.field-list .label { color: var(--color-text-muted); font-size: 12.5px; }
+.field-list .value { color: var(--color-text); font-size: 13px; }
+.field-list .value.mono { font-family: var(--font-mono); }
+
+/* Profile edit row */
+.profile-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+.profile-row label {
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+}
+.profile-row input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+.profile-row input:focus { outline: none; border-color: var(--color-accent); }
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 0 0;
+}
+
+/* Token table */
+.token-table {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.token-table li {
+  display: grid;
+  /* 5 cols: name | hash | scope | last-used | revoke. Tracks
+     paste-account.jsx KEYS row from the E8Hh_5uQ bundle —
+     '1.4fr 1.6fr 1fr 0.8fr auto'. */
+  grid-template-columns: 1.4fr 1.6fr 1fr 0.8fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-hairline);
+}
+/* Scope chip — small accent dot + label. The dot is purely
+   decorative; the title attribute carries the screen-reader text. */
+.token-table .scope {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.token-table .scope .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: inline-block;
+}
+.token-table li:first-child { border-top: none; }
+.token-table li.empty { display: block; color: var(--color-text-subtle); text-align: center; padding: 20px; }
+.token-table .name { font-weight: 600; color: var(--color-text); }
+.token-table .meta { font-size: 11px; color: var(--color-text-subtle); margin-top: 2px; }
+.token-table .hash {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  background: var(--color-code-bg);
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--color-hairline);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.token-table .hash .dim { color: var(--color-text-subtle); }
+.token-table .hash .keep { color: var(--color-text); }
+.token-table .last-used {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+.token-table .revoke {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.token-table .revoke:hover { color: var(--color-danger); background: var(--color-code-bg); }
+
+.token-help {
+  font-size: 11.5px;
+  color: var(--color-text-subtle);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.token-help .doc { color: var(--color-accent); font-weight: 600; }
+
+/* Connected apps — list of recently-active tokens. Mirrors the
+   paste-account.jsx::APPS block but trimmed for the data we
+   actually have (name + last_used). */
+.connected-apps {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.connected-apps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-hairline);
+}
+.connected-apps li:first-child { border-top: none; }
+.connected-apps .ca-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-hairline);
+  flex-shrink: 0;
+}
+.connected-apps .ca-text { flex: 1; min-width: 0; }
+.connected-apps .ca-text .name { font-weight: 600; color: var(--color-text); font-size: 13px; }
+.connected-apps .ca-text .meta { font-size: 11.5px; color: var(--color-text-subtle); margin-top: 2px; }
+.connected-apps .ca-disconnect {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+.connected-apps .ca-disconnect:hover { color: var(--color-danger); background: var(--color-code-bg); }
+
+/* Danger zone — operator-level destructive actions. Section header
+   gets a red eyebrow per the design's "Danger zone" item in the
+   settings nav (rendered as it would appear on a dedicated page). */
+.danger-zone .section-head h2 { color: var(--color-danger); }
+.danger-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+}
+.danger-row .dz-text { flex: 1; min-width: 0; }
+.danger-row .dz-text .name { font-weight: 600; color: var(--color-text); font-size: 13.5px; }
+.danger-row .dz-text .meta { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.5; }
+.danger-row form { margin: 0; }
+
+.create-token {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+.create-token label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.create-token label span {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+}
+.create-token input {
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+}
+.create-token input:focus { outline: none; border-color: var(--color-accent); }
+
+.callout {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-code-bg);
+  border-radius: var(--radius-md);
+}
+.callout p { margin: 0 0 8px; font-size: 12.5px; color: var(--color-text); }
+pre.token-show {
+  margin: 0;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-hairline);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: all;
+}
+
+/* Usage stat cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.stat {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  background: var(--color-surface);
+}
+.stat .stat-label {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+}
+.stat .stat-value {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-top: 4px;
+  line-height: 1;
+}
+.stat .stat-sub {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+/* Settings nav (right side) */
+.settings-nav {
+  border-left: 1px solid var(--color-hairline);
+  padding: 28px 14px;
+  background: var(--color-surface);
+}
+.settings-nav .heading {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  padding: 0 12px 10px;
+}
+.settings-nav a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: transparent;
+  border-right: 2px solid transparent;
+  margin-bottom: 1px;
+  text-decoration: none;
+}
+.settings-nav a:hover { color: var(--color-text); }
+.settings-nav a.active {
+  color: var(--color-text);
+  font-weight: 600;
+  background: var(--color-code-bg);
+  border-right-color: var(--color-accent);
+}
+.settings-nav a.danger { color: var(--color-danger); }
+.settings-nav a.danger.active { color: var(--color-danger); }
+
+/* ───────── /mine list (out of design — minimal restyle) ───────── */
+
+.list-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 48px 80px;
+  flex: 1;
+  min-width: 0;
+}
+.list-wrap h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+}
+.pastes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.paste-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-hairline);
+  font-size: 13px;
+}
+.paste-row:first-child { border-top: none; }
+.paste-row .id {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.paste-row .id:hover { text-decoration: underline; }
+.paste-row .filename {
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.paste-row .tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-tag-text);
+  background: var(--color-tag-bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.paste-row .size,
+.paste-row .age,
+.paste-row .exp {
+  color: var(--color-text-subtle);
+  font-size: 11.5px;
+}
+.list-wrap .empty {
+  color: var(--color-text-subtle);
+  text-align: center;
+  padding: 36px;
+}
+
+/* "My pastes" framing (paste-states.jsx::EmptyPastesPage in the
+   -KKgh6Mr bundle): page header with subtitle + primary action;
+   centered empty-state card with operator-aware copy. */
+.list-wrap.mine .mine-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+.list-wrap.mine .mine-head h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.list-wrap.mine .mine-head .sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  max-width: 520px;
+}
+.mine-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 56px 24px;
+  border: 1px dashed var(--color-hairline);
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: transparent;
+}
+.mine-empty .empty-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-hairline);
+  margin-bottom: 4px;
+}
+.mine-empty h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+}
+.mine-empty p {
+  margin: 0;
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+.mine-empty p strong { color: var(--color-text); font-weight: 600; }
+.mine-empty-actions {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ───────── Empty states (large) ───────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+  flex: 1;
+}
+.empty-state .empty-art {
+  width: 140px;
+  height: 110px;
+  border: 1px dashed var(--color-border);
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 8px, var(--color-code-bg) 8px 9px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-subtle);
+  margin-bottom: 24px;
+}
+.empty-state h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.empty-state p {
+  margin: 0;
+  max-width: 440px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+.empty-state .actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+/* ───────── Error page + state pages ─────────
+   Shared status-figure pattern: oversize numeric/short code, eyebrow,
+   serif title, body, primary+secondary actions. Tones (danger / warn)
+   come from the design's three error pages. */
+
+.error-page,
+.state-page {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 80px 56px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.status-figure {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 160px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+  opacity: 0.92;
+  margin-bottom: 8px;
+}
+.state-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.state-eyebrow.danger { color: var(--color-danger); }
+.state-eyebrow.warn   { color: var(--color-warning-text); }
+.state-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.state-body {
+  margin: 14px 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  font-family: var(--font-serif);
+  max-width: 480px;
+}
+.state-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.state-actions .btn {
+  padding: 10px 18px;
+  font-size: 13.5px;
+}
+.state-body code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-code-bg);
+  color: var(--color-accent);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--color-hairline);
+}
+
+/* ───────── Login (open mode / not authenticated stub) ───────── */
+
+.login-card {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  text-align: center;
+  flex: 1;
+}
+.login-card h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+.login-card p { color: var(--color-text-muted); margin: 0 0 20px; }
+
+/* ───────── Auth splash + open-mode landing ───────── */
+
+.auth-splash {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+.auth-splash .splash-pitch {
+  padding: 60px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.auth-splash .splash-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.auth-splash .splash-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  font-family: var(--font-serif);
+  max-width: 460px;
+}
+.auth-splash .splash-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  max-width: 360px;
+}
+.auth-splash .cta-gitlab {
+  gap: 10px;
+  padding: 12px 18px;
+  font-size: 14px;
+}
+.auth-splash .primary {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+.auth-splash .primary:hover { background: var(--color-text); filter: brightness(1.08); }
+.auth-splash .splash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding: 4px 2px;
+}
+.auth-splash .splash-link:hover { color: var(--color-text); }
+.auth-splash .splash-meta {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-hairline);
+  font-size: 12px;
+  color: var(--color-text-subtle);
+  font-family: var(--font-mono);
+  line-height: 1.7;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.auth-splash .splash-meta .sep { color: var(--color-text-subtle); }
+
+.auth-splash .splash-sample {
+  padding: 56px;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.auth-splash .splash-code {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--color-code-text);
+  overflow: auto;
+  white-space: pre;
+}
+.auth-splash .splash-code .hl-accent { color: var(--color-accent); font-weight: 600; }
+.auth-splash .splash-code .hl-sub    { color: var(--color-text-muted); }
+.auth-splash .splash-code .hl-mute   { color: var(--color-text-subtle); }
+.auth-splash .splash-tagline {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .auth-splash { grid-template-columns: 1fr; }
+  .auth-splash .splash-sample { border-left: none; border-top: 1px solid var(--color-hairline); }
+}
+
+/* Open-mode bullets grid */
+.error-page.openmode { max-width: 720px; }
+.openmode-grid {
+  margin: 20px 0 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: left;
+}
+.openmode-grid .state-eyebrow {
+  margin-bottom: 12px;
+}
+.openmode-grid .bullets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.openmode-grid .bullet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+}
+.openmode-grid .bullet::before {
+  content: "✓";
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--color-tag-bg);
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: bold;
+}
+.openmode-grid .bullet.off {
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-text-subtle);
+}
+.openmode-grid .bullet.off::before {
+  content: "×";
+  background: transparent;
+  color: var(--color-text-subtle);
+  border: 1px solid var(--color-hairline);
+}
+
+/* ───────── Dialogs ─────────
+   Built on the native <dialog> element so we get ESC-to-close,
+   focus-trap, and the ::backdrop pseudo for free. JS opens via
+   .showModal(). */
+
+dialog {
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  box-shadow: var(--shadow-lg);
+}
+dialog::backdrop {
+  background: rgba(20, 16, 10, 0.42);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+html[data-theme="dark"] dialog::backdrop { background: rgba(8, 6, 4, 0.62); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) dialog::backdrop { background: rgba(8, 6, 4, 0.62); }
+}
+dialog.wide   { width: 520px; }
+dialog.narrow { width: 440px; }
+
+.dialog-head {
+  padding: 24px 26px 18px;
+  position: relative;
+}
+.dialog-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.dialog-eyebrow.danger { color: var(--color-danger); }
+.dialog-eyebrow.warn   { color: var(--color-warning-text); }
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.dialog-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--color-text-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.dialog-close:hover { color: var(--color-text); background: var(--color-code-bg); }
+
+.dialog-body {
+  padding: 0 26px 22px;
+}
+.dialog-body p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.dialog-body p code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-code-bg);
+  color: var(--color-accent);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--color-hairline);
+}
+.dialog-body label.small {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.dialog-body input[type="text"] {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+}
+.dialog-body input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(193, 74, 31, 0.10);
+}
+.dialog-foot {
+  padding: 14px 22px;
+  border-top: 1px solid var(--color-hairline);
+  background: var(--color-code-bg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dialog-foot .spacer { flex: 1; }
+.dialog .btn.danger {
+  background: var(--color-danger);
+  color: #fff;
+  border-color: var(--color-danger);
+}
+.dialog .btn.danger:hover { filter: brightness(1.05); }
+
+/* Token preview inside a dialog (revoke). */
+.token-mini {
+  padding: 12px 14px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-code-bg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.token-mini .icon-tile {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-hairline);
+}
+.token-mini .name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text);
+}
+.token-mini .meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  margin-top: 2px;
+}
+
+/* Reveal — the "this is the only time" key box. */
+.reveal-key {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-code-bg);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.reveal-key .key-value {
+  flex: 1;
+  padding: 11px 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow-x: auto;
+  user-select: all;
+}
+.reveal-key .key-copy {
+  border: none;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reveal-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  font-size: 12.5px;
+}
+.reveal-meta .k { color: var(--color-text-subtle); }
+.reveal-meta .v { color: var(--color-text); font-weight: 500; }
+
+.dialog-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+.dialog-banner.warn {
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning-border);
+  color: var(--color-warning-text);
+}
+.dialog-banner.danger {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger-text);
+}
+
+/* ───────── Toasts ───────── */
+.toast-stack {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  animation: toast-in 0.18s ease-out;
+}
+.toast .stripe {
+  width: 3px;
+  flex-shrink: 0;
+}
+.toast.success .stripe { background: var(--color-success); }
+.toast.error .stripe   { background: var(--color-danger); }
+.toast.info .stripe    { background: var(--color-accent); }
+.toast .body {
+  flex: 1;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.toast .head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast .icon {
+  color: var(--color-accent);
+  display: inline-flex;
+}
+.toast.success .icon { color: var(--color-success); }
+.toast.error .icon   { color: var(--color-danger); }
+.toast .title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.toast .close {
+  border: none;
+  background: transparent;
+  color: var(--color-text-subtle);
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.toast .close:hover { color: var(--color-text); background: var(--color-code-bg); }
+.toast .desc {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  padding-left: 21px;
+  word-wrap: break-word;
+}
+.toast .desc code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--color-code-bg);
+  color: var(--color-accent);
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid var(--color-hairline);
+}
+.toast .actions {
+  padding-left: 21px;
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+}
+.toast .actions button {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.toast .actions button:hover { background: var(--color-code-bg); }
+
+@keyframes toast-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+/* ───────── Responsive (mobile + narrow) ───────── */
+
+@media (max-width: 900px) {
+  .topbar { padding: 0 16px; gap: 12px; }
+  .topbar .search { display: none; }
+  .topbar .brand-host { display: none; }
+}
+
+@media (max-width: 760px) {
+  /* min-width:0 along the flex chain so a wide child (a long
+     pre.code, a long inline code span, an autoclickable URL) can't
+     force a flex item past the viewport via its intrinsic
+     min-content. Without these every flex item defaulted to
+     min-width:auto = min-content, which pushed the article column
+     wider than the viewport on the raw `<pre>` view. */
+  .shell,
+  .account-shell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .shell > *,
+  .account-shell > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* Reset the desktop layered-absolute layout for mobile. On narrow
+     viewports the rail stacks full-width above the editor/article, so
+     the position:relative / absolute-children pattern (and the
+     persistent toggle) is moot. Every layer flows back into the
+     normal in-flow box model. */
+  .rail {
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--color-hairline);
+    overflow: visible;
+    min-width: 0;
+  }
+  /* View page on narrow viewports: the rail's short-link card, action
+     list, attachments list, and metadata block are all duplicated by
+     mobile-inline equivalents in .article-wrap (short-link-card,
+     .article-actions, attachments-chip + .attachments-strip). Hiding
+     the rail removes that wall of repeated content and keeps the
+     article-first reading flow. The Create page rail (form controls
+     for visibility / expiry / syntax / slug) stays visible — it's
+     not redundant. */
+  #view-shell > .rail { display: none; }
+  /* article-shell is the canonical scroll container on the mobile
+     stack, but its content (the article-wrap with its title,
+     short-link card, toolbar, body) needs to *fit* the column. The
+     overflow-x:hidden is the last-resort clip; the real work is the
+     min-width:0 chain above, which prevents the column from being
+     forced wider in the first place. */
+  .article-shell {
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  .rail-toggle-wrap { display: none; }
+  .rail-body {
+    position: static;
+    width: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding: 18px 22px;
+    overflow: visible;
+    transition: none;
+  }
+  .rail-collapsed-strip { display: none !important; }
+  .rail-foot {
+    margin: 0;
+    border-top: 1px solid var(--color-hairline);
+    padding: 14px 22px;
+  }
+  .shell.rail-collapsed .rail-foot { display: flex; }
+  .shell.rail-collapsed .rail-body {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .editor-head { padding: 22px 20px 12px; display: block; }
+  /* On narrow viewports the mobile topbar already carries Publish/
+     Save, so the in-page buttons would just duplicate them. Drop. */
+  .editor-head-actions { display: none; }
+  .editor-tabs { padding: 8px 16px; }
+  .editor-textarea { padding: 16px 20px; }
+  .attachments { padding: 12px 20px; }
+
+  .article-wrap, .article-body { padding-left: 20px; padding-right: 20px; }
+  .article-title { font-size: 28px; }
+
+  .account-inner { padding: 24px 20px 60px; }
+  .settings-nav { border-left: none; border-top: 1px solid var(--color-hairline); padding: 18px 12px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+
+  .token-table li { grid-template-columns: 1fr auto; gap: 8px; }
+  /* Mobile collapses the wide row to name + revoke; scope is folded
+     into the name's meta line elsewhere, and the long-form hash is
+     hidden because the masked tail isn't actionable on a small
+     screen. */
+  .token-table .hash, .token-table .last-used, .token-table .scope { display: none; }
+
+  .paste-row { grid-template-columns: 6rem 1fr auto; gap: 10px; padding: 8px 14px; }
+  .paste-row .tag, .paste-row .size, .paste-row .exp { display: none; }
+}
+
+/* ─── True-phone breakpoint (≤ 480 px) ───
+   Targets the design's PasteViewMobile / PasteCreateMobile / PasteAccountMobile
+   artboards — tighter padding, smaller titles, the topbar collapses to
+   essentials. */
+@media (max-width: 480px) {
+  /* Swap the desktop topbar for the iOS-style mobile one. Each page
+     supplies its own left/center/right via the mobileTopbar block. */
+  .topbar-desktop { display: none; }
+  .topbar-mobile {
+    display: grid;
+    grid-template-columns: 80px 1fr 80px;
+    align-items: center;
+    height: 48px;
+    padding: 0 12px;
+    border-bottom: 0.5px solid var(--color-hairline);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .topbar-slot {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  /* Center slot stacks title + subtitle. Explicit flex-column so the
+     subtitle line sits *under* the title rather than next to it (and
+     so flex-shrink propagates through both children, letting them
+     ellipsis-truncate inside the 1fr grid track without expanding the
+     topbar height). */
+  .topbar-slot.center {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .topbar-slot.right  { justify-content: flex-end; }
+  .topbar-slot .mt-title,
+  .topbar-slot .mt-subtitle {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-slot .mt-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--color-text);
+  }
+  .topbar-slot .mt-subtitle {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--color-text-subtle);
+    margin-top: 1px;
+    text-align: center;
+  }
+  .topbar-slot .mt-link {
+    background: none;
+    border: none;
+    padding: 6px 4px;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .topbar-slot .mt-link.primary { color: var(--color-accent); font-weight: 600; }
+  .topbar-slot .mt-link:hover { color: var(--color-text); }
+  .topbar-slot .mt-icon-btn {
+    width: 32px; height: 32px;
+    border-radius: 999px;
+    border: none;
+    background: var(--color-code-bg);
+    color: var(--color-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .topbar-slot .mt-icon-btn:hover { background: var(--color-hairline); }
+
+  /* Article: tighter padding, smaller titles. */
+  .article-wrap { padding: 18px 20px 14px; min-width: 0; }
+  .article-body { padding: 8px 20px 60px; min-width: 0; }
+  .article-title {
+    font-size: 24px;
+    line-height: 1.15;
+    /* Long unbroken titles (file paths, version-tagged IDs) need to
+       wrap or they shove the article column off-screen on mobile. */
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .article-author-row { font-size: 11.5px; gap: 8px; margin-top: 14px; }
+  .article-author-row .avatar.sm { width: 20px; height: 20px; font-size: 9.5px; }
+  /* Inline short-link card replaces the rail's version on mobile.
+     max-width:100% pins it inside .article-wrap; the .value cell's
+     own overflow:hidden + text-overflow:ellipsis takes it from there
+     so a long slug truncates instead of bursting the card. */
+  .short-link-card.mobile-inline {
+    display: flex;
+    margin-top: 16px;
+    max-width: 100%;
+  }
+  .short-link-card.mobile-inline .value { min-width: 0; }
+  .markdown-body { font-size: 15.5px; }
+  .markdown-body h1 { font-size: 22px; }
+  .markdown-body h2 { font-size: 18px; }
+  .markdown-body pre code { font-size: 11.5px; padding: 10px 12px; }
+  /* On narrow viewports a 2+ column table can't fit naturally;
+     flip it to a horizontally-scrolling block so the column-width
+     algorithm doesn't squeeze cells past readability. Desktop
+     keeps the native table layout (rule above the @media block). */
+  .markdown-body table { display: block; overflow-x: auto; }
+  /* Cells must not inherit overflow-wrap:anywhere: it shrinks each column
+     to one letter instead of scrolling (paste#33). */
+  .markdown-body th, .markdown-body td {
+    overflow-wrap: break-word;
+    min-width: 8em;
+    vertical-align: top;
+  }
+  /* Article-shell overflow / min-width handling is in the 760 px
+     block above — leaving this comment as a breadcrumb so a future
+     copy-paste of "fix mobile overflow" lands in the right place. */
+
+  /* Status-figure / state pages: 160 px is comical on a phone.
+     paste-mobile-errors.jsx uses 100 px; we match. */
+  .error-page,
+  .state-page {
+    padding: 28px 22px;
+  }
+  .status-figure { font-size: 100px; }
+  .state-title { font-size: 24px; }
+  .state-body { font-size: 14px; }
+  .state-actions .btn { padding: 8px 14px; font-size: 13px; }
+
+  /* Auth splash: stack already happens at 900 px; on phone match
+     paste-mobile-auth.jsx — 36 px 24 px padding, 15 px CTA. */
+  .auth-splash .splash-pitch { padding: 36px 24px; gap: 16px; }
+  .auth-splash .splash-title { font-size: 32px; }
+  .auth-splash .splash-body  { font-size: 15px; }
+  .auth-splash .cta-gitlab { padding: 14px 18px; font-size: 15px; }
+  .auth-splash .splash-sample { padding: 28px 18px; }
+  .auth-splash .splash-code  { font-size: 11.5px; padding: 12px 14px; }
+
+  /* Empty state — paste-mobile-empty.jsx: 20 px title, 13 px body,
+     280 px max width. */
+  .empty-state { padding: 20px 24px; }
+  .empty-state h2 { font-size: 20px; }
+  .empty-state p { font-size: 13px; max-width: 280px; line-height: 1.55; }
+
+  /* Toast — paste-mobile-toast.jsx: tighter sizes. */
+  .toast .title { font-size: 12.5px; }
+  .toast .desc { font-size: 11.5px; padding-left: 20px; }
+  .toast .actions button { padding: 3px 8px; font-size: 11px; }
+
+  /* Open-mode landing: same family. */
+  .openmode-grid .bullets { grid-template-columns: 1fr; }
+
+  /* Create + View — mirrors paste-mobile.jsx::PasteCreate/ViewMobile.
+     The rail (visibility radios / expires / syntax / Publish/Save
+     buttons on Create; short link / actions / metadata on View) is
+     hidden entirely; on Create its form controls stay in the DOM
+     (form still submits them) and mobile chips mirror their state;
+     on View the short link moves inline into the article header.
+     The shell stays a flex column so the editor / article fills the
+     viewport between topbar and tab bar. */
+  .shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    grid-template-columns: none;
+  }
+  .shell > .rail { display: none; }
+  .editor, .article-shell { flex: 1; min-height: 0; }
+
+  /* Bottom tab bar — fixed to the viewport bottom. main gets a
+     bottom-padding equal to the tab bar height so content doesn't
+     sit under it. */
+  .tabbar-mobile {
+    display: flex;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    justify-content: space-around;
+    padding: 6px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--color-surface);
+    border-top: 0.5px solid var(--color-hairline);
+  }
+  .tabbar-mobile .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 8px;
+    color: var(--color-text-subtle);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .tabbar-mobile .tab.active {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  .tabbar-mobile .tab[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  main { padding-bottom: 64px; }
+
+  .editor-head { padding: 18px 18px 14px; }
+  .editor-head .auto-save { display: none; }
+  .editor-head .title { font-size: 22px; line-height: 1.2; }
+  .slug-preview-m {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--color-text-muted);
+  }
+  .slug-preview-m .host { color: var(--color-text-subtle); }
+  .slug-preview-m .slug { color: var(--color-accent); font-weight: 600; }
+
+  .editor-tabs { padding: 8px 14px; gap: 4px; }
+  /* Drop the Split tab + the ⌘+Enter keyboard hint on mobile. */
+  .editor-tabs .mode-tab[data-view-mode="split"] { display: none; }
+  .editor-tabs .hint + .rule + .hint,
+  .editor-tabs .rule { display: none; }
+  .editor-tabs .hint:not(.rule) {
+    margin-left: auto;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+    font-weight: 600;
+  }
+  .editor-tabs .spacer { display: none; }
+  .mode-tab {
+    padding: 5px 11px;
+    font-size: 12.5px;
+  }
+  .mode-tab.active {
+    background: var(--color-code-bg);
+    box-shadow: none;
+  }
+
+  .editor-textarea { padding: 12px 16px; font-size: 11.5px; line-height: 1.7; }
+  .editor-preview .markdown-body { padding: 16px; }
+
+  /* Bottom strip: 3 chips + plus button, no label / no DnD copy. */
+  .attachments {
+    padding: 10px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-top: 0.5px solid var(--color-hairline);
+    background: var(--color-surface);
+  }
+  .attachments .label-hint { display: none; }
+  .attachments .attach-add-label { display: none; }
+  .attachments .attach-add {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: var(--radius-md);
+    justify-content: center;
+    margin-left: auto;
+    order: 99;
+  }
+  /* Mobile chip — pill-shaped wrapper around an invisible <select> so
+     tapping opens the native picker. The label-span shows the current
+     value (kept in sync by JS). */
+  .attachments .m-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-code-bg);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-hairline);
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    position: relative;
+    cursor: pointer;
+  }
+  .attachments .m-chip select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    color: transparent;
+  }
+  .attachments .m-chip-label { white-space: nowrap; }
+  /* Chip for the selected attachment (file name) — same pill shape. */
+  .attachments .attach-chip {
+    border-radius: 999px;
+    padding: 4px 6px 4px 8px;
+    background: var(--color-code-bg);
+    border: 1px solid var(--color-hairline);
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .attachments .attach-chip .att-thumb { display: none; }
+  .attachments .attach-chip .att-meta .name { font-family: var(--font-mono); font-size: 11px; }
+  .attachments .attach-chip .att-meta .size { display: none; }
+
+  /* Account — mirrors paste-account.jsx::PasteAccountMobile.
+     Identity becomes a rounded panel card with avatar + name/handle/
+     email stacked + an Edit/Sign-out button on the right. Section
+     titles drop to small uppercase eyebrows. The token list, stats,
+     and (later) connected apps + preferences all share the 14 px
+     rounded panel pattern. */
+  .account-inner { padding: 14px 16px 24px; }
+  .account-header {
+    margin-bottom: 0;
+    padding: 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 14px;
+    align-items: center;
+    gap: 14px;
+  }
+  .account-header .avatar.lg {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 19px;
+  }
+  .account-header .name { font-size: 15px; font-weight: 600; }
+  .account-header .who-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-top: 1px;
+    font-size: 12px;
+  }
+  .account-header .who-row .handle { font-size: 12px; }
+  .account-header .who-row .sep { display: none; }
+  .account-header form .btn {
+    font-size: 11.5px;
+    padding: 6px 10px;
+  }
+
+  /* Section heads collapse to a mute uppercase eyebrow above each card. */
+  .section { margin-bottom: 0; }
+  .section.top { margin-top: 20px; }
+  .section-head {
+    margin: 20px 4px 8px;
+    padding-bottom: 0;
+    border-bottom: none;
+    align-items: center;
+  }
+  .section-head h2 {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+    font-weight: 600;
+  }
+  .section-head .subtitle { display: none; }
+  .section-head .btn.primary {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+  .section-head .btn.primary svg { width: 10px; height: 10px; }
+
+  /* Token list as a rounded panel card with 0.5 px hairline rows. */
+  .token-table { border-radius: 14px; overflow: hidden; }
+  .token-table li {
+    border-top-width: 0.5px;
+    padding: 12px 14px;
+  }
+  .token-table li .name { font-size: 13px; }
+  .token-table li .meta { font-size: 10.5px; }
+
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { padding: 10px 12px; border-radius: 12px; }
+  .stat .stat-value { font-size: 18px; font-family: var(--font-serif); font-weight: 600; }
+  .stat .stat-label {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+  .stat .stat-sub { font-size: 10px; }
+
+  /* Settings nav (right-side rail on desktop) hides on phone; the
+     in-page anchors below are enough navigation. */
+  .settings-nav { display: none; }
+  .account-shell { grid-template-columns: 1fr; }
+
+  /* Profile section's inline edit form gets a rounded card wrapper
+     too, mirroring the design's grouped-rows pattern. */
+  .section#profile form {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 4px 14px 12px;
+  }
+  .section#profile .profile-row {
+    padding: 11px 0;
+    border-bottom: 0.5px solid var(--color-hairline);
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .section#profile .field-list { padding: 0; }
+  .section#profile .field-list li {
+    grid-template-columns: 110px 1fr;
+    padding: 11px 0;
+    border-bottom: 0.5px solid var(--color-hairline);
+  }
+  .section#profile .field-list li:last-child { border-bottom: none; }
+  .section#profile .profile-actions { padding: 12px 0 0; }
+
+  /* List rows: keep ID + filename + age only. */
+  .list-wrap { padding: 24px 18px 60px; }
+  .paste-row { grid-template-columns: 5rem 1fr auto; padding: 8px 12px; }
+
+  /* Dialogs become bottom sheets on phone: pin to the bottom edge,
+     full-width, rounded only on the top corners. The ::before pseudo
+     is the drag-handle indicator at the very top (visual only — no
+     actual swipe-to-dismiss). Foot buttons stack column-reverse so
+     the primary action lands at the top (closer to the user's eye)
+     and Cancel falls below it. */
+  dialog,
+  dialog.narrow,
+  dialog.wide {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 92vh;
+    margin: 0;
+    inset: auto 0 0 0;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    animation: sheet-up 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  dialog::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    background: var(--color-border);
+    border-radius: 999px;
+    margin: 10px auto 4px;
+  }
+  .dialog-head { padding: 12px 20px 14px; }
+  .dialog-body { padding: 0 20px 18px; overflow-y: auto; }
+  .dialog-foot {
+    padding: 14px 20px 22px;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  .dialog-foot .btn,
+  .dialog-foot button {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    justify-content: center;
+  }
+  .dialog-foot .spacer { display: none; }
+  .dialog-close { top: 14px; right: 14px; }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@media (max-width: 480px) {
+
+  /* Toasts pin to bottom, full-width minus margin. */
+  .toast-stack { right: 12px; left: 12px; bottom: 12px; align-items: stretch; }
+  .toast { width: auto; }
+}
+
+/* ───────── Settings rail (global right-side drawer) ─────────
+   Mirrors paste-view.jsx::SettingsRail. Revealed by the topbar
+   avatar (`<button class="avatar" data-settings-toggle>`); the
+   account page also surfaces this rail in its own right column
+   via a flag, but the markup + styles below are shared. */
+
+.settings-rail {
+  position: fixed;
+  top: 56px;            /* below topbar */
+  right: 0;
+  bottom: 0;
+  width: 260px;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  z-index: 90;
+  transform: translateX(100%);
+  transition: transform 200ms ease;
+  overscroll-behavior: contain;
+}
+.settings-rail[aria-hidden="false"] { transform: translateX(0); }
+
+/* When /account is rendered, the rail sits pinned open (no toggle).
+   The main column gets right padding so the rail doesn't overlap. */
+body[data-settings-rail="persistent"] .settings-rail {
+  transform: translateX(0);
+}
+body[data-settings-rail="persistent"] .settings-scrim { display: none; }
+body[data-settings-rail="persistent"] main { padding-right: 260px; }
+@media (max-width: 480px) {
+  body[data-settings-rail="persistent"] main { padding-right: 0; }
+}
+
+.settings-scrim {
+  position: fixed;
+  inset: 56px 0 0 0;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  transition: background 200ms ease;
+  z-index: 89;
+}
+.settings-rail[aria-hidden="false"] ~ .settings-scrim {
+  background: rgba(0, 0, 0, 0.08);
+  pointer-events: auto;
+}
+
+/* Identity header — the "Account" entry. Hovering darkens the row
+   to signal it's the navigable link to /account. */
+.sr-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-hairline);
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  transition: background 120ms ease;
+}
+.sr-identity:hover { background: var(--color-code-bg); }
+.sr-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px solid var(--color-hairline);
+  flex-shrink: 0;
+}
+.sr-id-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sr-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sr-handle {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sr-chev {
+  color: var(--color-text-subtle);
+  flex-shrink: 0;
+}
+
+.sr-section {
+  padding: 14px 10px 10px;
+  flex: 1;
+  overflow: auto;
+}
+.sr-section-label {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  padding: 0 6px 8px;
+}
+.sr-item {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  margin-bottom: 1px;
+  border-right: 2px solid transparent;
+  transition: background 100ms ease, color 100ms ease;
+}
+.sr-item:hover {
+  background: var(--color-code-bg);
+  color: var(--color-text);
+}
+/* Danger-zone entry in the settings rail — tinted red even at rest
+   per paste-account.jsx settings nav (item.danger flag). */
+.sr-item.danger { color: var(--color-danger); }
+.sr-item.danger:hover { color: var(--color-danger); background: var(--color-danger-soft); }
+.sr-item.active {
+  color: var(--color-text);
+  font-weight: 600;
+  background: var(--color-code-bg);
+  border-right-color: var(--color-accent);
+}
+
+/* Theme toggle row inside the SettingsRail. Lives just above the
+   sign-out footer. Two SVGs swap based on data-theme (same icons
+   used by the previous topbar .theme-toggle button — the JS handler
+   keys off #theme-toggle so it keeps working in this position). */
+.sr-theme {
+  border: none;
+  background: transparent;
+  border-top: 1px solid var(--color-hairline);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+}
+.sr-theme:hover { background: var(--color-code-bg); color: var(--color-text); }
+.sr-theme .icon-sun,
+.sr-theme .icon-moon { color: var(--color-text-subtle); flex-shrink: 0; }
+/* Match .theme-toggle's data-theme swap so the right icon shows. */
+html[data-theme="dark"] .sr-theme .icon-moon { display: none; }
+html:not([data-theme="dark"]) .sr-theme .icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .sr-theme .icon-moon { display: none; }
+  html:not([data-theme="light"]) .sr-theme .icon-sun { display: block; }
+}
+
+.sr-foot {
+  border-top: 1px solid var(--color-hairline);
+  padding: 10px 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.sr-signout-form { display: inline; margin: 0; }
+.sr-signout {
+  border: none;
+  background: transparent;
+  color: var(--color-danger);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  padding: 0;
+  cursor: pointer;
+}
+.sr-signout:hover { text-decoration: underline; }
+.sr-version {
+  margin-left: auto;
+  color: var(--color-text-subtle);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+/* Hide the rail entirely on the mobile breakpoint — the mobile UI uses
+   the bottom tab bar's Account entry instead, and a slide-in drawer at
+   ≤480 px would conflict with that pattern. */
+@media (max-width: 480px) {
+  .settings-rail, .settings-scrim { display: none !important; }
+}
+
+/* ───────── Role surfaces (Agents + Moderation) ─────────
+   mtV2Hnt design bundle: paste-roles.jsx defines the operator/admin
+   pages plus the shared chrome. We keep the existing topbar + tabs +
+   settings rail; these styles cover the new content shapes only. */
+
+/* Inline page nav (Pastes / Agents / Moderate). Sits between the
+   brand and the search bar in the desktop topbar. Active link is
+   the only one carrying a 2 px accent underline; admin Moderate
+   has a small mute/accent dot before the label. Per
+   paste-shared.jsx::PasteNav from the -KKgh6Mr design bundle. */
+.nav-pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: 18px;
+  padding-left: 18px;
+  border-left: 1px solid var(--color-hairline);
+  height: 28px;
+}
+.nav-pages .nav-page {
+  position: relative;
+  padding: 6px 2px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-pages .nav-page:hover { color: var(--color-text); }
+.nav-pages .nav-page.active {
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom-color: var(--color-accent);
+}
+.nav-pages .nav-page.admin .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-text-subtle);
+  display: inline-block;
+}
+.nav-pages .nav-page.admin.active .dot { background: var(--color-accent); }
+
+/* ── Page chrome shared by /agents, /agents/<name>, /moderate ── */
+.roles-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--color-bg);
+}
+.roles-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 48px 80px;
+}
+.roles-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+.roles-head h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+.roles-head p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  max-width: 640px;
+}
+
+/* Admin badge — pill on the moderation page header. */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+  border: 1px solid var(--color-danger-border);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.admin-badge .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-danger);
+}
+
+/* ── Moderation tabs row ── */
+.mod-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+.mod-tab {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+}
+.mod-tab.active {
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+.mod-tab .count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-hairline);
+}
+.mod-tab .count.danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+  border-color: var(--color-danger-border);
+}
+
+/* ── Section header used on roles + agent detail pages ── */
+.mod-section { margin-bottom: 36px; }
+.mod-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-hairline);
+  gap: 16px;
+}
+.mod-section-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.mod-section-head p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  max-width: 560px;
+  line-height: 1.5;
+}
+.mod-section-head .open-link {
+  font-size: 12px;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mod-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 20px;
+  border: 1px dashed var(--color-hairline);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  background: transparent;
+}
+.mod-empty .btn { margin-top: 4px; }
+
+/* Inline segmented control — admin moderation Recent/Views/Flagged. */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+}
+.segmented .seg {
+  padding: 4px 10px;
+  border-radius: calc(var(--radius-md) - 1px);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+.segmented .seg.active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  border: 1px solid var(--color-hairline);
+}
+.search-stub {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  color: var(--color-text-subtle);
+  font-size: 12px;
+}
+
+/* ── Visibility pill — used on /moderate and agent detail ── */
+.vis-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+}
+.vis-pill.vis-public {
+  background: rgba(60, 138, 77, 0.08);
+  color: var(--color-success);
+}
+html[data-theme="dark"] .vis-pill.vis-public,
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .vis-pill.vis-public {
+    background: rgba(127, 217, 154, 0.14);
+    color: var(--color-success);
+  }
+}
+.vis-pill.vis-private {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+/* ── Moderation paste rows ── */
+.mod-pastes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.mod-pastes li {
+  display: grid;
+  grid-template-columns: 1fr 90px 80px 60px 60px;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--color-hairline);
+}
+.mod-pastes li:first-child { border-top: none; }
+.mod-pastes .row-main { min-width: 0; }
+.mod-pastes .row-main .title {
+  display: block;
+  font-size: 13.5px;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mod-pastes .row-main .row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--color-text-subtle);
+}
+.mod-pastes .row-main .slug { color: var(--color-text-subtle); }
+.mod-pastes .row-main .sep { color: var(--color-hairline); }
+.mod-pastes .row-main .who { color: var(--color-text-muted); }
+.mod-pastes .row-size,
+.mod-pastes .row-flags,
+.mod-pastes .row-age {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+.mod-pastes .row-age { color: var(--color-text-subtle); }
+
+/* ── Operators table ── */
+.mod-users {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.mod-users li {
+  display: grid;
+  grid-template-columns: 1.6fr 100px 100px auto;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--color-hairline);
+}
+.mod-users li:first-child { border-top: none; }
+.mod-users .user-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mod-users .user-id .name { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-text); font-weight: 600; }
+.mod-users .user-id .meta { font-size: 10.5px; color: var(--color-text-subtle); margin-top: 2px; }
+.mod-users .user-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  text-transform: capitalize;
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-hairline);
+}
+.mod-users .user-status .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.mod-users .user-role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mod-users .user-role.muted { color: var(--color-text-subtle); font-weight: 500; }
+.mod-users .user-actions { display: inline-flex; justify-content: flex-end; }
+.mod-users .btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Agents page ── */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.agent-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: 18px 18px 14px;
+  text-decoration: none;
+  color: inherit;
+}
+.agent-card:hover { border-color: var(--color-border); }
+.agent-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.agent-card-head .agent-id { flex: 1; min-width: 0; }
+.agent-card-head .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.agent-name {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.agent-pill {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 700;
+  padding: 1px 6px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 3px;
+}
+.agent-desc {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+/* Avatar with ⌘ badge — sized variants for cards and detail. */
+.agent-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.agent-avatar.lg { width: 44px; height: 44px; border-radius: 8px; font-size: 16px; }
+.agent-avatar.xl { width: 56px; height: 56px; border-radius: 10px; font-size: 20px; }
+.agent-avatar .badge {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.agent-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--color-hairline);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.agent-stats.wide {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 28px;
+}
+.agent-stats > div {
+  padding: 10px 12px;
+  background: var(--color-surface);
+}
+.agent-stats .k {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 700;
+}
+.agent-stats .v {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-top: 3px;
+}
+.agent-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.agent-card-foot .kind {
+  font-size: 10.5px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 700;
+}
+.agent-card-foot .open {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.agent-card-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 20px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.agent-card-empty .title { font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--color-text); }
+.agent-card-empty .meta { font-family: var(--font-sans); font-size: 11.5px; color: var(--color-text-subtle); }
+
+/* ── Agent detail header ── */
+.agent-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+.agent-back:hover { color: var(--color-text); }
+.agent-detail-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.agent-detail-head .agent-id { flex: 1; min-width: 0; }
+.agent-detail-head .agent-id .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.agent-detail-head h1.agent-name {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--color-text);
+  letter-spacing: 0.002em;
+}
+.agent-detail-head .sep { color: var(--color-text-subtle); }
+.agent-detail-head .op {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+.agent-detail-head .agent-desc {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  max-width: 640px;
+}
+.agent-detail-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Single-key view inside agent detail. Reuses the .scope chip from
+   the account page so the visual matches. */
+.agent-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.agent-keys li {
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 1fr 0.9fr;
+  gap: 14px;
+  padding: 11px 16px;
+  align-items: center;
+}
+.agent-keys .kname .name { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-text); font-weight: 600; }
+.agent-keys .kname .meta { font-size: 10.5px; color: var(--color-text-subtle); margin-top: 2px; }
+.agent-keys .hash {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  background: var(--color-code-bg);
+  padding: 4px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--color-hairline);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agent-keys .hash .dim { color: var(--color-text-subtle); }
+.agent-keys .hash .keep { color: var(--color-text); }
+.agent-keys .scope {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.agent-keys .scope .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.agent-keys .last-used {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* Compact button used in tables / inline contexts. */
+.btn.small {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+/* ── Responsive trims ── */
+@media (max-width: 720px) {
+  .roles-inner { padding: 22px 18px 60px; }
+  .roles-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .agent-grid { grid-template-columns: 1fr; }
+  .agent-stats.wide { grid-template-columns: repeat(2, 1fr); }
+  .agent-keys li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .agent-keys .last-used { text-align: left; }
+  .mod-pastes li {
+    grid-template-columns: 1fr 70px 70px;
+    gap: 10px;
+  }
+  .mod-pastes .row-flags { display: none; }
+  .mod-users li {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .mod-users .user-status,
+  .mod-users .user-role { display: none; }
+  .mod-tabs { overflow-x: auto; }
+  .nav-pages { display: none; }
+}
+
+/* ==========================================================================
+   Keyboard and assistive access — paste#7 point 11.
+   ==========================================================================
+   Appended deliberately: every rule here must beat an earlier declaration, and
+   all of them are ADDITIVE. Nothing above changes, so a pointer user sees the
+   same pixels as before.
+   ========================================================================== */
+
+/* Announced but not shown. There was no such utility in this file, so anything
+   needing a label for assistive technology alone had nowhere to put one. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Off-screen until focused, then a real target. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 1000;
+  padding: 8px 12px;
+  border-radius: var(--radius-control, 6px);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+/* The skip target itself takes focus programmatically (tabindex="-1"); it must
+   not then draw a ring around the whole page. */
+main:focus { outline: none; }
+
+/* --------------------------------------------------------------------------
+   FOCUS-VISIBLE.
+   --------------------------------------------------------------------------
+   Two different pre-existing shapes, and only one of them was a focus
+   indicator at all:
+
+   1. `.select`, `.search-page-input`, `.profile-row input`, `.create-token
+      input` and the dialog text input set `outline: none` on `:focus` and
+      substitute a border-colour change. That is an indicator — contrast
+      dependent, but present. It stays; the ring below is added beside it.
+
+   2. `.topbar .search-field input`, `.slug-field .auto`, `.editor-head .title`
+      and `.editor-textarea` set `outline: none` on the BASE rule and add
+      nothing back on focus. Those four had NO focus indicator whatsoever, and
+      two of them are the title and body of the editor — the primary inputs of
+      this product. A keyboard user tabbing into them saw nothing at all.
+      (`.topbar .search-field:focus-within` sets `border-color:
+      var(--color-border)`, which is the border colour it already had, so it
+      renders no change either. Left alone here rather than silently
+      recoloured — flagged on #7 instead.)
+
+   `:focus-visible` rather than `:focus` on purpose: a pointer user clicking
+   into the editor still sees no ring, which is why this is additive rather
+   than a visual change.
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.mine-filter-input:focus-visible,
+.slug-field .auto:focus-visible,
+.editor-head .title:focus-visible,
+.editor-textarea:focus-visible,
+.select:focus-visible,
+.profile-row input:focus-visible,
+.create-token input:focus-visible,
+.dialog-body input[type="text"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* --------------------------------------------------------------------------
+   Password-protected pastes (paste#13). From the selected design (A, with
+   C's generated passphrase shown once). Every colour, font and radius is one
+   of the tokens above. The key always means "password"; the padlock means
+   Private.
+   -------------------------------------------------------------------------- */
+/* Field: create form rail, password card, owner's Change box. */
+.pw-optional { margin-left: 6px; color: var(--color-text-subtle); letter-spacing: 0.04em; text-transform: none; font-weight: 400; }
+.pw-field { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 10px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); }
+.pw-field:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.pw-field.invalid { border-color: var(--color-danger-border); background: var(--color-danger-soft); }
+.pw-field.disabled { background: var(--color-code-bg); }
+.pw-key { display: inline-flex; color: var(--color-text-muted); }
+.pw-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 14px/1 var(--font-mono); color: var(--color-text); letter-spacing: 0.06em; }
+.pw-input::placeholder { font-family: var(--font-sans); letter-spacing: 0; color: var(--color-text-subtle); }
+.pw-input.pw-generated { font: 13px/1 var(--font-sans); letter-spacing: 0; color: var(--color-text-muted); }
+.pw-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent; color: var(--color-text-muted); cursor: pointer; }
+.pw-icon:hover { background: var(--color-code-bg); color: var(--color-text); }
+.pw-icon:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.pw-hint { margin-top: 8px; font-size: 11.5px; line-height: 1.45; color: var(--color-text-muted); }
+.pw-link { color: var(--color-accent); text-decoration: none; font-weight: 500; }
+.pw-link:hover { text-decoration: underline; }
+
+/* Markers: eyebrow on the owner's view, key in list visibility badges. */
+.article-eyebrow .pw-marker, .pw-marker { display: inline-flex; align-items: center; gap: 5px; color: var(--color-accent); }
+.pw-marker svg { width: 12px; height: 12px; }
+.paste-row .tag.pw-tag, .pw-tag { display: inline-flex; align-items: center; gap: 4px; color: var(--color-accent); }
+.pw-tag svg { width: 10px; height: 10px; }
+.pw-error { margin: 8px 0 0; font-size: 12.5px; color: var(--color-danger-text); text-align: left; }
+.pw-note { margin: 14px 0 0; font-size: 12px; color: var(--color-text-muted); }
+
+/* Mobile chip in the create form's attachment bar. */
+.m-chip.on { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 40%, transparent); }
+.m-chip-pw { display: inline-flex; align-items: center; gap: 6px; font: inherit; }
+
+/* The password card, in the normal site shell (+error.svelte). */
+.pw-gate-card { align-self: center; height: fit-content; flex: none; width: calc(100% - 32px); max-width: 440px; box-sizing: border-box; margin: 72px auto 40px; padding: 32px 32px 26px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); box-shadow: var(--shadow); text-align: center; }
+.pw-gate-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 50%; background: var(--color-code-bg); color: var(--color-accent); }
+.pw-gate-icon svg { width: 20px; height: 20px; }
+.pw-gate-card .state-eyebrow { display: flex; justify-content: center; }
+.pw-gate-card .state-title { font-size: 26px; margin: 8px 0 10px; }
+.pw-gate-card .state-body { margin: 0 auto 20px; font-size: 14px; max-width: 360px; }
+.pw-gate-card .state-body code { font-family: var(--font-mono); font-size: 12.5px; background: var(--color-code-bg); padding: 1px 5px; border-radius: 4px; }
+.pw-gate-form { display: grid; gap: 10px; text-align: left; }
+.pw-unlock { justify-content: center; height: 38px; }
+
+/* Owner's Password menu on the view page. */
+.pw-pop-anchor { position: relative; display: inline-flex; }
+.btn.pw-on { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border)); }
+.pw-pop[open] { position: fixed; right: auto; bottom: auto; margin: 0; max-width: calc(100vw - 32px); color: var(--color-text); display: grid; gap: 6px; width: 280px; padding: 14px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); box-shadow: var(--shadow-lg); text-align: left; font-family: var(--font-sans); }
+html dialog.pw-pop::backdrop { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.pw-pop-form { display: grid; gap: 8px; margin: 0; }
+.pw-pop-title { font-weight: 600; font-size: 13px; color: var(--color-text); }
+.pw-pop-body { font-size: 12.5px; line-height: 1.45; color: var(--color-text-muted); }
+.pw-pop-actions { display: flex; gap: 8px; margin-top: 6px; }
+
+/* Generated passphrase, shown once. */
+.pw-reveal { display: grid; gap: 8px; margin: 14px 0 4px; }
+.pw-reveal-row { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-bg); font-size: 12.5px; }
+.pw-reveal-row .k { color: var(--color-text-muted); }
+.pw-reveal-row code { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+.pw-phrase { color: var(--color-accent); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .pw-gate-card { margin: 32px auto; padding: 24px 18px 20px; }
+  .pw-reveal-row { grid-template-columns: 1fr auto; }
+  .pw-reveal-row .k { grid-column: 1 / -1; }
+  .pw-pop-anchor { position: static; }
+  /* Not a bottom sheet like other phone dialogs: no handle or slide-up, same spot as before. */
+  /* top and left come inline from the Password button; the sheet spans the width instead. */
+  .pw-pop[open] { margin-top: 11px; left: 16px !important; right: 16px; width: auto; max-width: none; max-height: none; animation: none; }
+  .pw-pop::before { content: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion. There were 19 `transition`/`animation` declarations in this
+   file and no `prefers-reduced-motion` block, so a reader who has asked their
+   system for less movement got all of it.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* The skip link still has to move — it is off-screen until focused, and a
+     suppressed transform would leave it unreachable rather than calmer. */
+  .skip-link { transition: none; }
+}
+
+/* paste#14/#16: a picture that finished before an image above it is held back
+   by client/orderedImages.ts (at most a few seconds) so pictures appear top to
+   bottom. The picture is pushed out of its own box; the frame and its
+   background stay, and its src is untouched, so it never depends on the script. */
+img[data-pending] { object-position: -200vw 0; }
+
+/* Sprite icons on the paste view (paste#26): one <symbol> each, drawn like the inline ones. */
+.ic { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* paste#9: a video this browser cannot show explains itself instead of playing sound over black. */
+figure.video:has(.video-unplayable) { background: none; }
+.video-unplayable {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  padding: 32px 20px; border: 1px solid var(--color-border); border-radius: 10px;
+  background: var(--color-code-bg); color: var(--color-text);
+}
+.attachment-viewer .video-unplayable { background: #111; color: #fff; border-color: rgba(255, 255, 255, 0.15); max-width: min(560px, 92vw); }
+.video-unplayable .vu-title { margin: 0; font-weight: 600; font-size: 16px; }
+.video-unplayable .vu-body { margin: 0; max-width: 46ch; font-size: 14px; color: var(--color-text-muted); }
+.attachment-viewer .video-unplayable .vu-body { color: rgba(255, 255, 255, 0.75); }
+.video-unplayable .vu-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+
+/* paste#9: /codecs, what this browser can play. */
+.codecs-page { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+.codecs-page h1 { margin: 0 0 6px; font-size: 26px; }
+.codecs-lead { margin: 0 0 18px; font-size: 16px; }
+.codecs { width: 100%; border-collapse: collapse; font-size: 14px; }
+.codecs th { text-align: left; font-size: 12px; color: var(--color-text-subtle); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--color-border); }
+.codecs td { padding: 10px 8px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.codecs .c-name { display: block; font-weight: 600; }
+.codecs small { display: block; color: var(--color-text-muted); }
+.codecs code { display: block; font-size: 11.5px; color: var(--color-text-subtle); word-break: break-all; margin-top: 2px; }
+.codecs tr.no .c-yes { color: var(--color-danger, #c0392b); font-weight: 600; }
+.codecs tr.from { background: var(--color-code-bg); }
+.codecs-foot { margin-top: 18px; font-size: 13px; color: var(--color-text-muted); }
+
+/* ── "May not play everywhere" (paste#9, design C2): a tag on a video's chip, and its panel.
+   Wide screens: a popover just above the tag. Phones: part of the page, between the text and
+   the attachments bar, so it never covers the settings. ── */
+.editor { position: relative; }
+.v-tag {
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; padding: 2px 8px;
+  border-radius: 999px; border: 1px solid var(--color-warning-border); background: var(--color-warning-soft);
+  color: var(--color-warning-text); font: 500 11.5px/1.4 var(--font-sans); cursor: pointer; white-space: nowrap;
+}
+.v-tag.on { border-color: var(--color-border); background: var(--color-tag-bg); color: var(--color-tag-text); }
+.v-tag[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--color-warning-border); }
+.v-panel {
+  position: absolute; left: var(--v-left, 16px); bottom: var(--v-bottom, 72px); z-index: 40; width: 340px;
+  padding: 12px 40px 12px 14px; border: 1px solid var(--color-border); background: var(--color-surface);
+  border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  font: 13px/1.45 var(--font-sans); color: var(--color-text);
+}
+.v-panel p { margin: 0; }
+.v-panel a { color: var(--color-accent); text-decoration: none; white-space: nowrap; }
+.v-panel .v-title { font-weight: 600; margin-bottom: 4px; display: flex; gap: 7px; align-items: center; }
+.v-panel .v-ic { color: var(--color-warning-text); display: inline-flex; }
+.v-panel .v-muted { color: var(--color-text-muted); }
+.v-panel .v-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 10px; }
+.v-panel > .v-muted:last-child { margin-top: 8px; }
+.v-panel .v-done { margin-top: 10px; color: var(--color-success-text); font-weight: 500; }
+.v-panel .v-err { margin-top: 8px; color: var(--color-danger, #c0392b); }
+.v-x {
+  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; background: none;
+  color: var(--color-text-muted); display: grid; place-content: center; border-radius: 6px; cursor: pointer;
+}
+.v-x:hover { background: var(--color-tag-bg); }
+.v-switch { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 500; cursor: pointer; }
+.v-switch input {
+  appearance: none; width: 30px; height: 18px; border-radius: 999px; background: var(--color-border);
+  position: relative; cursor: pointer; transition: background 0.15s; flex: none; margin: 0;
+}
+.v-switch input::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; transition: left 0.15s;
+}
+.v-switch input:checked { background: var(--color-accent); }
+.v-switch input:checked::after { left: 14px; }
+.v-switch input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.v-conv { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.v-bar { height: 4px; width: 140px; border-radius: 2px; background: var(--color-border); overflow: hidden; }
+.v-bar i { display: block; height: 100%; background: var(--color-accent); transition: width 0.25s; }
+@media (max-width: 760px) {
+  .v-panel {
+    position: relative; left: auto; bottom: auto; width: auto; margin: 0 12px 8px; box-shadow: none;
+    border-color: var(--color-warning-border); background: var(--color-warning-soft);
+  }
+}
+.video-copy-note { margin: 6px 0 0; font: 12.5px/1.45 var(--font-sans); color: var(--color-text-muted); }
+.video-copy-note a { color: var(--color-accent); text-decoration: none; }
+
+/* Mobile /mine: keep password/burn/e2ee rows single-line like normal rows. */
+@media (max-width: 720px) {
+  .paste-row .tag.pw-tag,
+  .paste-row .tag.burn-tag,
+  .paste-row .tag.e2ee-tag { display: none; }
+  .info-tip-pop { left: 50%; transform: translateX(-50%); }
+}
+
+/* Compact '?' info popover (paste#40). */
+.mine-title-row { display: inline-flex; align-items: center; gap: 4px; }
+.info-tip { position: relative; display: inline-flex; align-items: center; }
+.info-tip-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border: 0; background: transparent;
+  color: var(--color-text-muted); cursor: pointer; border-radius: 999px;
+}
+.info-tip-btn:hover .info-tip-dot { border-color: var(--color-text-muted); color: var(--color-text); }
+.info-tip-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 999px;
+  border: 1px solid var(--color-border); background: var(--color-surface);
+}
+.info-tip-pop {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 60;
+  width: min(280px, calc(100vw - 36px)); padding: 10px 12px;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-md);
+  font: 12.5px/1.5 var(--font-sans); color: var(--color-text-muted);
+}
+
+/* Owner-only metadata filter bar on /mine (paste#40). */
+.mine-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.mine-filter-box {
+  display: flex; align-items: center; gap: 8px; flex: 1 1 220px; min-width: 0;
+  padding: 6px 11px; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text-subtle);
+}
+.mine-filter-box:focus-within { border-color: var(--color-accent); }
+.mine-filter-input {
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+  font: 13px/1.4 var(--font-sans); color: var(--color-text);
+}
+.mine-filter-input::placeholder { color: var(--color-text-subtle); }
+.mine-kind-pills { display: flex; align-items: center; gap: 6px; overflow-x: auto; max-width: 100%; }
+.mine-pill {
+  flex: none; padding: 5px 11px; border-radius: 999px; text-decoration: none;
+  font: 500 12px/1.2 var(--font-sans); color: var(--color-text-muted);
+  background: var(--color-tag-bg); border: 1px solid transparent;
+}
+.mine-pill:hover { color: var(--color-text); border-color: var(--color-border); }
+.mine-pill.active {
+  background: var(--color-accent); color: var(--color-accent-contrast); border-color: var(--color-accent);
+}
+
+/* Code viewer: line numbers, #L selection, diff coloring, JSON tree (paste#40). */
+.code-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.code-bar .segmented { width: auto; }
+.code-bar .segmented button { flex: none; padding: 5px 12px; }
+.code-copy-range { margin-left: auto; }
+pre.code.code-lines { padding: 12px 0; }
+pre.code.code-lines code { display: block; min-width: max-content; }
+.code-line { display: flex; align-items: baseline; padding: 0 16px 0 0; }
+.code-ln {
+  flex: none; width: 3.6em; padding: 0 12px 0 10px; text-align: right;
+  color: var(--color-text-subtle); text-decoration: none; user-select: none;
+}
+.code-ln:hover { color: var(--color-accent); }
+.code-txt { flex: 1; white-space: pre; }
+.code-line.selected {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+.code-line.diff-add {
+  background: color-mix(in srgb, var(--color-success) 13%, transparent);
+  color: var(--color-success-text);
+}
+.code-line.diff-del { background: var(--color-danger-soft); color: var(--color-danger-text); }
+.code-line.diff-hunk {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: var(--color-accent);
+}
+.code-line.diff-meta { color: var(--color-text-muted); font-weight: 600; }
+.json-tree {
+  font: 13px/1.65 var(--font-mono); color: var(--color-code-text);
+  background: var(--color-code-bg); border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md); padding: 14px 18px; overflow: auto; max-height: 70vh;
+}
+.jt-summary { cursor: pointer; list-style: none; user-select: none; }
+.jt-summary::-webkit-details-marker { display: none; }
+.jt-summary::before { content: "▸ "; color: var(--color-text-subtle); }
+.jt-node[open] > .jt-summary::before { content: "▾ "; }
+.jt-children { padding-left: 16px; border-left: 1px solid var(--color-hairline); margin-left: 4px; }
+.jt-key { color: var(--color-accent); }
+.jt-punct, .jt-count { color: var(--color-text-subtle); }
+.jt-count { font-size: 11.5px; padding: 0 2px; }
+.jt-str { color: var(--color-success-text); }
+.jt-num, .jt-bool { color: var(--color-warning-text); }
+.jt-null { color: var(--color-text-subtle); }
+
+/* Burn-after-reading & browser E2EE controls, markers, and tags (paste#40). */
+.rail-label-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 8px;
+}
+.rail-label-row.top { margin-top: 22px; }
+.rail-label-row .rail-label { margin: 0; }
+.rail-label-row + .segmented { margin-bottom: 10px; }
+.burn-gate-icon {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.btn.danger-solid {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-accent-contrast);
+}
+.btn.danger-solid:hover { filter: brightness(1.06); }
+.article-eyebrow .burn-marker { color: var(--color-danger-text); font-weight: 600; }
+.article-eyebrow .eyebrow-e2ee { color: var(--color-success-text); font-weight: 600; }
+.paste-row .tag.burn-tag {
+  color: var(--color-danger-text);
+  background: var(--color-danger-soft);
+  border: 1px solid var(--color-danger-border);
+}
+.paste-row .tag.e2ee-tag {
+  color: var(--color-success-text);
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-success) 32%, transparent);
+}
+.m-chip-burn { display: inline-flex; align-items: center; gap: 5px; }
+.e2ee-loading { color: var(--color-text-muted); font-size: 13.5px; margin: 24px 0; }
+.e2ee-key-card { margin-top: 24px; }

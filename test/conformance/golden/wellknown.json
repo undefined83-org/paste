@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "authorization_servers": [
+        "https://gitlab.example.invalid"
+      ],
+      "bearer_methods_supported": [
+        "header"
+      ],
+      "resource": "<BASE>/mcp"
+    }
+  }
+}

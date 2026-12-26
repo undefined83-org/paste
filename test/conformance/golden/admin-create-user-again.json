@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "active": true,
+      "created_at": "<TS>",
+      "email": "alice@example.test",
+      "id": "local:<alice>",
+      "is_admin": false,
+      "name": "Alice",
+      "source": "local",
+      "username": "<alice>"
+    }
+  }
+}

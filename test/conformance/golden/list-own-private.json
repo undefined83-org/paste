@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "pastes": [
+        {
+          "content_type": "text/plain; charset=utf-8",
+          "created_at": "<TS>",
+          "id": "<P_priv>",
+          "kind": "text",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_priv>/raw",
+          "size": 21,
+          "url": "<BASE>/<P_priv>",
+          "visibility": "private"
+        }
+      ]
+    }
+  }
+}

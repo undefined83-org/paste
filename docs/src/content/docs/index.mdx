@@ -1,0 +1,63 @@
+---
+title: Paste
+description: "The self-hosted pastebin and file host at paste.example, with passwords, conversions and a built-in MCP server for agents."
+template: splash
+hero:
+  tagline: Share text, Markdown, images, video and files through short links at paste.example, from a browser, a script or an agent.
+  actions:
+    - text: Get started
+      link: /getting-started/quickstart/
+      icon: right-arrow
+    - text: How it works
+      link: /getting-started/overview/
+      icon: open-book
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## What it does
+
+<CardGrid>
+	<LinkCard
+		title="Pastes and Markdown"
+		description="Text with a language hint, Markdown rendered and sanitised on the server, short IDs or custom slugs, and expiry from 1 hour to permanent."
+		href="/features/pastes-and-markdown/"
+	/>
+	<LinkCard
+		title="Images, video and files"
+		description="Upload any file, attach any number of files to one paste, and play videos with an H.264 copy for browsers that need one."
+		href="/features/attachments-and-media/"
+	/>
+	<LinkCard
+		title="Visibility and passwords"
+		description="Public, unlisted or private, plus an optional password or generated passphrase on any paste."
+		href="/features/visibility-and-passwords/"
+	/>
+	<LinkCard
+		title="File conversions"
+		description="Turn images, audio and video into other formats; the result is added next to the original."
+		href="/features/conversions/"
+	/>
+	<LinkCard
+		title="Interactive HTML pages"
+		description="Run a complete HTML document as a sandboxed page inside the paste."
+		href="/features/interactive-pages/"
+	/>
+	<LinkCard
+		title="MCP server for agents"
+		description="Fourteen tools at /mcp that upload, read, edit and convert pastes with the same tokens as the REST API."
+		href="/integrations/mcp-clients/"
+	/>
+</CardGrid>
+
+## Quickstart
+
+The fewest steps to run Paste on a laptop. The [Quickstart](/getting-started/quickstart/) page
+has the full version, with what to expect after each step.
+
+```sh
+npm ci
+DATA_DIR=./data SESSION_SECRET=$(openssl rand -hex 32) npm run dev
+# open http://localhost:5173 and publish a paste
+```

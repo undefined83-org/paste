@@ -1,0 +1,22 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "image/png",
+      "created_at": "<TS>",
+      "expires_at": "<TS>",
+      "filename": "shot.png",
+      "id": "<P_mpimg>",
+      "kind": "image",
+      "owner": "<alice>",
+      "protected": false,
+      "raw_url": "<BASE>/<P_mpimg>/raw",
+      "size": 70,
+      "url": "<BASE>/<P_mpimg>",
+      "visibility": "public"
+    }
+  }
+}

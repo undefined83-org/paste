@@ -1,0 +1,20 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "text/plain; charset=utf-8",
+      "created_at": "<TS>",
+      "id": "<P_def>",
+      "kind": "text",
+      "owner": "<alice>",
+      "protected": false,
+      "raw_url": "<BASE>/<P_def>/raw",
+      "size": 8,
+      "url": "<BASE>/<P_def>",
+      "visibility": "unlisted"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": 400,
+  "headers": {
+    "x-slug-reason": "slug must be 3â40 characters"
+  },
+  "body": null
+}

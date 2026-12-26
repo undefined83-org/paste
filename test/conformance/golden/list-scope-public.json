@@ -1,0 +1,53 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "pastes": [
+        {
+          "content_type": "image/png",
+          "created_at": "<TS>",
+          "filename": "pic.png",
+          "id": "<P_img>",
+          "kind": "image",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_img>/raw",
+          "size": 70,
+          "url": "<BASE>/<P_img>",
+          "visibility": "public"
+        },
+        {
+          "content_type": "image/png",
+          "created_at": "<TS>",
+          "expires_at": "<TS>",
+          "filename": "shot.png",
+          "id": "<P_mpimg>",
+          "kind": "image",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_mpimg>/raw",
+          "size": 70,
+          "url": "<BASE>/<P_mpimg>",
+          "visibility": "public"
+        },
+        {
+          "content_type": "text/plain; charset=utf-8",
+          "created_at": "<TS>",
+          "filename": "notes.md",
+          "id": "<P_pub>",
+          "kind": "text",
+          "language": "markdown",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_pub>/raw",
+          "size": 78,
+          "url": "<BASE>/<P_pub>",
+          "visibility": "public"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "text/plain; charset=utf-8",
+    "content-length": "7",
+    "cache-control": "private, no-cache",
+    "etag": "\"<slug>.<sha16>.7\"",
+    "x-content-type-options": "nosniff"
+  },
+  "body": {
+    "text": "slugged"
+  }
+}

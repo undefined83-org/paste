@@ -1,0 +1,10 @@
+{
+  "images": [
+    {
+      "name": "paste",
+      "dockerfile": "Dockerfile",
+      "context": ".",
+      "platforms": "linux/amd64"
+    }
+  ]
+}

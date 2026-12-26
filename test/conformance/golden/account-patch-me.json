@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "authenticated": true,
+      "email": "alice@example.test",
+      "name": "Alice A",
+      "username": "<alice>"
+    }
+  }
+}

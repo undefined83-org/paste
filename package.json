@@ -1,0 +1,71 @@
+{
+  "name": "paste",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && vite build -c vite.scripts.config.ts",
+    "start": "node scripts/start.js",
+    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy url baseLocale --emit-ts-declarations",
+    "check:i18n": "inlang check --project ./project.inlang --source src",
+    "check": "npm run i18n && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "openapi": "tsx scripts/openapi.mjs",
+    "admin": "node build/scripts/admin.js",
+    "verify-restore": "node build/scripts/verify-restore.js",
+    "worker": "node build/scripts/worker.js",
+    "conformance": "node test/conformance/run.mjs",
+    "test:browser": "node test/browser/live-pages.mjs",
+    "test:security-mutations": "node test/security-mutations.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1146.0",
+    "@paste/auth": "file:vendor/paste-auth-1.2.3.tgz",
+    "better-sqlite3": "^13.0.3",
+    "content-disposition": "^3.1.0",
+    "file-type": "^22.4.0",
+    "fresh": "^3.0.0",
+    "image-size": "^2.4.0",
+    "marked": "^18.4.0",
+    "p-retry": "^9.0.0",
+    "pino": "^10.4.0",
+    "proper-lockfile": "^4.1.2",
+    "range-parser": "^2.0.0",
+    "rate-limiter-flexible": "11.7.1",
+    "sanitize-html": "^2.17.7",
+    "write-file-atomic": "^7.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@inlang/cli": "^3.9.1",
+    "@inlang/paraglide-js": "^3.5.1",
+    "@inlang/plugin-m-function-matcher": "^2.4.6",
+    "@inlang/plugin-message-format": "^4.6.4",
+    "@sveltejs/adapter-node": "^6.0.7",
+    "@sveltejs/kit": "^3.0.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.3",
+    "@types/proper-lockfile": "^4.1.4",
+    "@types/sanitize-html": "^2.16.1",
+    "playwright": "^1.64.1",
+    "s3rver": "^3.7.1",
+    "svelte": "^5.57.2",
+    "svelte-check": "^4.7.6",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.11"
+  },
+  "overrides": {
+    "source-map-js": "1.2.2"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  }
+}

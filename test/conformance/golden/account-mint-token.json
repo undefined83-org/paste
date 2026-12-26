@@ -1,0 +1,21 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  },
+  "body": {
+    "json": {
+      "created_at": "<TS>",
+      "expires_at": "<TS>",
+      "hash": "<alice-laptop-hash>",
+      "name": "laptop",
+      "scopes": [
+        "read",
+        "write"
+      ],
+      "token": "<alice-laptop-token>",
+      "user_id": "local:<alice>"
+    }
+  }
+}

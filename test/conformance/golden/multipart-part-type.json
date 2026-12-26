@@ -1,0 +1,21 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "text/x-custom",
+      "created_at": "<TS>",
+      "filename": "noext",
+      "id": "<P_parttype>",
+      "kind": "text",
+      "owner": "<alice>",
+      "protected": false,
+      "raw_url": "<BASE>/<P_parttype>/raw",
+      "size": 4,
+      "url": "<BASE>/<P_parttype>",
+      "visibility": "unlisted"
+    }
+  }
+}

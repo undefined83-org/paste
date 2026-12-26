@@ -1,0 +1,184 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "pastes": [
+        {
+          "content_type": "application/octet-stream",
+          "created_at": "<TS>",
+          "filename": "blob.qqq",
+          "id": "<P_bin>",
+          "kind": "file",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_bin>/raw",
+          "size": 5,
+          "url": "<BASE>/<P_bin>",
+          "visibility": "unlisted"
+        },
+        {
+          "content_type": "text/plain; charset=utf-8",
+          "created_at": "<TS>",
+          "id": "<P_def>",
+          "kind": "text",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_def>/raw",
+          "size": 8,
+          "url": "<BASE>/<P_def>",
+          "visibility": "unlisted"
+        },
+        {
+          "content_type": "image/png",
+          "created_at": "<TS>",
+          "filename": "forced.png",
+          "id": "<P_forced>",
+          "kind": "file",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_forced>/raw",
+          "size": 70,
+          "url": "<BASE>/<P_forced>",
+          "visibility": "unlisted"
+        },
+        {
+          "content_type": "image/png",
+          "created_at": "<TS>",
+          "filename": "pic.png",
+          "id": "<P_img>",
+          "kind": "image",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_img>/raw",
+          "size": 70,
+          "url": "<BASE>/<P_img>",
+          "visibility": "public"
+        },
+        {
+          "content_type": "application/json",
+          "created_at": "<TS>",
+          "filename": "data.json",
+          "id": "<P_json>",
+          "kind": "file",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_json>/raw",
+          "size": 7,
+          "url": "<BASE>/<P_json>",
+          "visibility": "unlisted"
+        },
+        {
+          "content_type": "video/mp4",
+          "created_at": "<TS>",
+          "filename": "clip.mp4",
+          "id": "<P_mp4>",
+          "kind": "video",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_mp4>/raw",
+          "size": 44,
+          "url": "<BASE>/<P_mp4>",
+          "visibility": "unlisted"
+        },
+        {
+          "content_type": "image/png",
+          "created_at": "<TS>",
+          "expires_at": "<TS>",
+          "filename": "shot.png",
+          "id": "<P_mpimg>",
+          "kind": "image",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_mpimg>/raw",
+          "size": 70,
+          "url": "<BASE>/<P_mpimg>",
+          "visibility": "public"
+        },
+        {
+          "content_type": "text/csv; charset=utf-8",
+          "created_at": "<TS>",
+          "filename": "f.csv",
+          "id": "<P_mptext>",
+          "kind": "text",
+          "language": "csv",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_mptext>/raw",
+          "size": 12,
+          "url": "<BASE>/<P_mptext>",
+          "visibility": "unlisted"
+        },
+        {
+          "content_type": "text/x-custom",
+          "created_at": "<TS>",
+          "filename": "noext",
+          "id": "<P_parttype>",
+          "kind": "text",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_parttype>/raw",
+          "size": 4,
+          "url": "<BASE>/<P_parttype>",
+          "visibility": "unlisted"
+        },
+        {
+          "content_type": "text/plain; charset=utf-8",
+          "created_at": "<TS>",
+          "id": "<P_priv>",
+          "kind": "text",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_priv>/raw",
+          "size": 21,
+          "url": "<BASE>/<P_priv>",
+          "visibility": "private"
+        },
+        {
+          "content_type": "text/plain; charset=utf-8",
+          "created_at": "<TS>",
+          "filename": "notes.md",
+          "id": "<P_pub>",
+          "kind": "text",
+          "language": "markdown",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_pub>/raw",
+          "size": 78,
+          "url": "<BASE>/<P_pub>",
+          "visibility": "public"
+        },
+        {
+          "content_type": "video/mp4",
+          "created_at": "<TS>",
+          "filename": "clip.qqq",
+          "id": "<P_sniff>",
+          "kind": "video",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_sniff>/raw",
+          "size": 44,
+          "url": "<BASE>/<P_sniff>",
+          "visibility": "unlisted"
+        },
+        {
+          "content_type": "text/plain; charset=utf-8",
+          "created_at": "<TS>",
+          "expires_at": "<TS>",
+          "filename": "log.txt",
+          "id": "<P_unl>",
+          "kind": "text",
+          "language": "text",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<P_unl>/raw",
+          "size": 26,
+          "url": "<BASE>/<P_unl>",
+          "visibility": "unlisted"
+        }
+      ]
+    }
+  }
+}

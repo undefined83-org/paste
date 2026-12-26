@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "error": {
+        "code": -32000,
+        "message": "invalid params: <detail>"
+      },
+      "id": 3,
+      "jsonrpc": "2.0"
+    }
+  }
+}

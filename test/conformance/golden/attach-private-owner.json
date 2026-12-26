@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "text/plain",
+    "content-length": "13",
+    "cache-control": "private, max-age=3600",
+    "etag": "\"1d4fec327a6cac6f1521d1b5321f55136d0472499d8482c4115eeacffaff140f\"",
+    "x-content-type-options": "nosniff"
+  },
+  "body": {
+    "text": "private bytes"
+  }
+}

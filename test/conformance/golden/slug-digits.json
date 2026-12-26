@@ -1,0 +1,8 @@
+{
+  "status": 400,
+  "headers": {
+    "content-length": "0",
+    "x-slug-reason": "slug must contain at least one letter or hyphen"
+  },
+  "body": null
+}

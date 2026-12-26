@@ -1,0 +1,81 @@
+/* The spine: a Paste-owned strip beside a live page. */
+.lp { display: grid; grid-template-columns: minmax(0, 1fr) 36px; margin-right: -36px; }
+.lp-stage { grid-column: 1; grid-row: 1; min-width: 0; position: relative; }
+.lp-frame { display: block; width: 100%; min-height: 176px; border: 0; background: transparent; color-scheme: light; }
+.lp.is-wide .lp-stage::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 18px; pointer-events: none; background: linear-gradient(to right, transparent, rgba(21, 19, 15, .12)); }
+
+.lp-spine, .lp-wake {
+  grid-column: 2; grid-row: 1; min-height: 176px; box-sizing: border-box;
+  background: var(--color-code-bg); border-radius: 0 6px 6px 0;
+  box-shadow: inset 2px 0 0 var(--color-accent);
+  touch-action: pan-y;
+}
+.lp-spine { container-type: size; display: flex; flex-direction: column; }
+.lp-grip { position: sticky; top: 12px; display: flex; flex-direction: column; align-items: stretch; padding: 4px 0 4px 2px; }
+.lp .lp-src { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--color-text-muted); text-decoration: none; cursor: pointer; font: inherit; position: relative; }
+.lp .lp-src:hover, .lp-wake:hover { color: var(--color-text); }
+.lp-src:focus-visible, .lp-wake:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.lp-label { writing-mode: vertical-rl; font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.lp-note { box-sizing: border-box; min-height: 176px; padding: 20px 24px; border: 1px dashed var(--color-border); border-right: 0; font-family: var(--font-sans); font-size: 14px; color: var(--color-text-muted); }
+.lp-note[hidden] { display: none; }
+.lp-note p { margin: 0 0 4px; }
+.lp-note-t { font-family: var(--font-serif); font-size: 19px; font-weight: 600; color: var(--color-text); }
+.lp-note .btn { margin-top: 12px; }
+.lp[data-state="failed"] .lp-frame { display: none; }
+.lp .lp-src[aria-pressed="true"] { color: var(--color-accent); }
+.lp-code { min-height: 176px; box-sizing: border-box; margin: 0; }
+.lp-code pre.code { max-height: none; margin: 0; overflow-x: auto; }
+
+.lp-source-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+.lp-doc[data-live="on"] .lp-source { display: none; }
+
+.lp-doc[data-live="off"] .lp { display: none; }
+.lp-wake { display: none; align-items: center; justify-content: flex-start; flex-direction: column; gap: 10px; padding: 14px 0; border: 0; box-shadow: inset 2px 0 0 var(--color-border); color: var(--color-text-muted); font: inherit; cursor: pointer; width: 36px; }
+.lp-doc[data-live="off"] .lp-source-row:has(.lp-wake:not([hidden])) { grid-template-columns: minmax(0, 1fr) 36px; margin-right: -36px; }
+.lp-doc[data-live="off"] .lp-wake:not([hidden]) { display: flex; }
+.lp-doc[data-live="off"] .lp-wake { grid-column: 2; }
+.lp-doc[data-live="on"] .lp-wake { display: none; }
+
+.lp-doc-md { margin: 0 0 20px; }
+.lp-doc-md pre.code { max-height: none; margin: 0; }
+
+.lp-switch { display: flex; align-items: center; gap: 10px; min-height: 40px; font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--color-text); cursor: pointer; }
+.lp-switch input { position: absolute; opacity: 0; width: 34px; height: 20px; margin: 0; }
+.lp-track { position: relative; flex: none; width: 34px; height: 20px; border-radius: 10px; background: var(--color-border); transition: background .15s; }
+.lp-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .15s; }
+.lp-switch input:checked + .lp-track { background: var(--color-accent); }
+.lp-switch input:checked + .lp-track::after { transform: translateX(14px); }
+.lp-switch input:focus-visible + .lp-track { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.lp-switch input:disabled ~ * { opacity: .5; }
+.lp-switch:has(input:disabled) { cursor: not-allowed; }
+.lp-help { margin-top: 2px; }
+.lp-chip[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-contrast); }
+.lp-chip[aria-disabled="true"] { opacity: .55; }
+
+.editor-preview .lp { margin-right: 0; }
+.editor-preview .lp-doc-md { margin: 0 0 18px; }
+.editor-preview pre.code { max-height: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp.entering .lp-spine { animation: lp-draw .28s ease-out; transform-origin: top; }
+  .lp.entering .lp-stage { animation: lp-fade .28s ease-out; }
+  @keyframes lp-draw { from { transform: scaleY(.2); } to { transform: none; } }
+  @keyframes lp-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .lp-track, .lp-track::after { transition: none; } }
+
+@media (max-width: 760px) {
+  /* Phone: the page bleeds to the left edge, the strip takes the right edge, and the
+     grip rides near the thumb, just above the tab bar. */
+  .lp { margin-left: -20px; margin-right: -20px; }
+  .lp-spine { justify-content: flex-end; border-radius: 0; }
+  .lp-grip { top: auto; bottom: 10px; }
+  .lp-doc[data-live="off"] .lp-source-row:has(.lp-wake:not([hidden])) { margin-right: -20px; }
+  .lp-doc[data-live="off"] .lp-wake { border-radius: 0; }
+  .lp-note { padding: 18px 20px; border-left: 0; }
+  .editor-preview .lp { margin-left: -16px; margin-right: -16px; }
+}
+
+/* The Svelte component keeps only the active stage in the DOM. */
+.lp-source-row pre, .lp-stage pre { min-width: 0; max-height: none; margin: 0; overflow-x: auto; }
+.markdown-body .lp-doc { margin-bottom: 20px; }

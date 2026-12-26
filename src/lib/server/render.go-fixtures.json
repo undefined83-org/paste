@@ -1,0 +1,117 @@
+[
+ {
+  "src": "# Heading\n\nA *paragraph* with [a link](https://example.com).\n\n```go\nfmt.Println(\"hi\")\n```\n",
+  "go": "<h1 id=\"heading\">Heading</h1>\n<p>A <em>paragraph</em> with <a href=\"https://example.com\" rel=\"nofollow\">a link</a>.</p>\n<pre><code class=\"language-go\">fmt.Println(&#34;hi&#34;)\n</code></pre>\n"
+ },
+ {
+  "src": "Hello\n\n<script>alert('xss')</script>\n\n<img src=\"x\" onerror=\"alert(1)\">\n\n[evil](javascript:alert('xss'))\n",
+  "go": "<p>Hello</p>\n\n\n<p>evil</p>\n"
+ },
+ {
+  "src": "~~gone~~\n\n| col |\n|-----|\n| val |\n\n- [x] done\n- [ ] todo\n",
+  "go": "<p><del>gone</del></p>\n<table>\n<thead>\n<tr>\n<th>col</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>val</td>\n</tr>\n</tbody>\n</table>\n<ul>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> done</li>\n<li><input disabled=\"\" type=\"checkbox\"> todo</li>\n</ul>\n"
+ },
+ {
+  "src": "# Title\n\n## Why & how\n\ntext\n\n## Edit `schema.sql`\n\n## Why & how\n\n### Deep\n\nSetext\n======\n\nTwo line\nsetext\n------\n",
+  "go": "<h1 id=\"title\">Title</h1>\n<h2 id=\"why--how\">Why &amp; how</h2>\n<p>text</p>\n<h2 id=\"edit-schemasql\">Edit <code>schema.sql</code></h2>\n<h2 id=\"why--how-1\">Why &amp; how</h2>\n<h3 id=\"deep\">Deep</h3>\n<h1 id=\"setext\">Setext</h1>\n<h2 id=\"setext-1\">Two line<br>\nsetext</h2>\n"
+ },
+ {
+  "src": "line one\nline two\nline three\n\nnext para  \nwith hard break\n",
+  "go": "<p>line one<br>\nline two<br>\nline three</p>\n<p>next para<br>\nwith hard break</p>\n"
+ },
+ {
+  "src": "| left | center | right |\n|:-----|:------:|------:|\n| a | **b** | `c` |\n| d | e | f |\n",
+  "go": "<table>\n<thead>\n<tr>\n<th>left</th>\n<th>center</th>\n<th>right</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>a</td>\n<td><strong>b</strong></td>\n<td><code>c</code></td>\n</tr>\n<tr>\n<td>d</td>\n<td>e</td>\n<td>f</td>\n</tr>\n</tbody>\n</table>\n"
+ },
+ {
+  "src": "Autolinks: https://example.com/path?q=1&r=2 and www.example.org and <https://x.y/z> and <mailto:a@b.c> and foo@example.com.\n",
+  "go": "<p>Autolinks: <a href=\"https://example.com/path?q=1&amp;r=2\" rel=\"nofollow\">https://example.com/path?q=1&amp;r=2</a> and <a href=\"http://www.example.org\" rel=\"nofollow\">www.example.org</a> and <a href=\"https://x.y/z\" rel=\"nofollow\">https://x.y/z</a> and <a href=\"mailto:a@b.c\" rel=\"nofollow\">mailto:a@b.c</a> and <a href=\"mailto:foo@example.com\" rel=\"nofollow\">foo@example.com</a>.</p>\n"
+ },
+ {
+  "src": "![alt text](https://img.example/a.png \"Title here\")\n\n![a:b \"quoted\"](b.png)\n\n![clip](movie.mp4)\n\n![clip2](https://x/y.MOV?x=1#t)\n\n![gif](anim.gif)\n",
+  "go": "<p><img src=\"https://img.example/a.png\" alt=\"alt text\" title=\"Title here\"></p>\n<p><img src=\"b.png\"></p>\n<p><video controls=\"\" preload=\"metadata\" src=\"movie.mp4\"></video></p>\n<p><video controls=\"\" preload=\"metadata\" src=\"https://x/y.MOV?x=1#t\"></video></p>\n<p><img src=\"anim.gif\" alt=\"gif\"></p>\n"
+ },
+ {
+  "src": "Inline <b>bold</b> and <span onclick=\"x()\">span</span> and <a href=\"https://e.com\">raw link</a>.\n\n<div>\nblock html\n</div>\n\n<!-- comment -->\n",
+  "go": "<p>Inline bold and span and raw link.</p>\n\n\n"
+ },
+ {
+  "src": "> quote\n> > nested\n\n1. one\n2. two\n   - sub a\n   - sub b\n\n* loose\n\n* list\n\n---\n\nterm\n",
+  "go": "<blockquote>\n<p>quote</p>\n<blockquote>\n<p>nested</p>\n</blockquote>\n</blockquote>\n<ol>\n<li>one</li>\n<li>two\n<ul>\n<li>sub a</li>\n<li>sub b</li>\n</ul>\n</li>\n</ol>\n<ul>\n<li>\n<p>loose</p>\n</li>\n<li>\n<p>list</p>\n</li>\n</ul>\n<hr>\n<p>term</p>\n"
+ },
+ {
+  "src": "Links: [rel](/abc/def) [frag](#x) [q](?a=1) [mail](mailto:me@x.y) [ftp](ftp://x.y/) [data](data:text/html;base64,PHNjcmlwdD4=) [vb](vbscript:msgbox) [sp](<a b>) [colon](1:foo) [pct](%zz) [title](https://t.co \"a title\")\n",
+  "go": "<p>Links: <a href=\"/abc/def\" rel=\"nofollow\">rel</a> <a href=\"#x\" rel=\"nofollow\">frag</a> <a href=\"?a=1\" rel=\"nofollow\">q</a> <a href=\"mailto:me@x.y\" rel=\"nofollow\">mail</a> ftp data vb <a href=\"a%20b\" rel=\"nofollow\">sp</a> colon <a href=\"%25zz\" rel=\"nofollow\">pct</a> <a href=\"https://t.co\" title=\"a title\" rel=\"nofollow\">title</a></p>\n"
+ },
+ {
+  "src": "```c++\nint main() { return 0; }\n```\n\n```js title=\"x\"\nlet a = 1 < 2 && 3 > 2;\n```\n\n    indented code\n    <b>kept literal</b>\n\n`inline <code>` & \"quotes\" 'single'\n",
+  "go": "<pre><code>int main() { return 0; }\n</code></pre>\n<pre><code class=\"language-js\">let a = 1 &lt; 2 &amp;&amp; 3 &gt; 2;\n</code></pre>\n<pre><code>indented code\n&lt;b&gt;kept literal&lt;/b&gt;\n</code></pre>\n<p><code>inline &lt;code&gt;</code> &amp; &#34;quotes&#34; &#39;single&#39;</p>\n"
+ },
+ {
+  "src": "Emoji 🚀 heading test\n\n# Привет мир\n\n# 🚀 Launch 🚀\n\n# ---\n\n#\n\n# A_b-c d\n",
+  "go": "<p>Emoji 🚀 heading test</p>\n<h1 id=\"-\">Привет мир</h1>\n<h1 id=\"-launch-\">🚀 Launch 🚀</h1>\n<h1 id=\"---\">---</h1>\n<h1 id=\"heading\"></h1>\n<h1 id=\"a-b-c-d\">A_b-c d</h1>\n"
+ },
+ {
+  "src": "Escapes: \\*not em\\* &amp; &copy; &#65; &lt;tag&gt; <\n\n***bold italic*** __under__ _em_\n\nfootnote[^1]\n\n[^1]: note\n",
+  "go": "<p>Escapes: *not em* &amp; © A &lt;tag&gt; &lt;</p>\n<p><em><strong>bold italic</strong></em> <strong>under</strong> <em>em</em></p>\n<p>footnote<a href=\"note\" rel=\"nofollow\">^1</a></p>\n"
+ },
+ {
+  "src": "- [ ] unchecked\n- [x] checked\n  continuation\n\n1. [x] ordered task\n",
+  "go": "<ul>\n<li><input disabled=\"\" type=\"checkbox\"> unchecked</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> checked<br>\ncontinuation</li>\n</ul>\n<ol>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> ordered task</li>\n</ol>\n"
+ },
+ {
+  "src": "[ref link][r] and [r]\n\n[r]: https://ref.example/ \"Ref Title\"\n",
+  "go": "<p><a href=\"https://ref.example/\" title=\"Ref Title\" rel=\"nofollow\">ref link</a> and <a href=\"https://ref.example/\" title=\"Ref Title\" rel=\"nofollow\">r</a></p>\n"
+ },
+ {
+  "src": "Before.\n\n![demo](attachment://demo.mp4)\n\nAfter.",
+  "paste": "abc12345",
+  "atts": {},
+  "go": "<p>Before.</p>\n<p><video controls=\"\" preload=\"metadata\" src=\"/abc12345/files/demo.mp4\"></video></p>\n<p>After.</p>\n"
+ },
+ {
+  "src": "![pic](attachment://screenshot.png)\n\n[doc](attachment://notes.txt)\n\n![vid](attachment://clip)\n\n<attachment://raw>",
+  "paste": "abc12345",
+  "atts": {
+   "clip": "video/mp4",
+   "screenshot.png": "image/png"
+  },
+  "go": "<p><img src=\"/abc12345/files/screenshot.png\" alt=\"pic\"></p>\n<p><a href=\"/abc12345/files/notes.txt\" rel=\"nofollow\">doc</a></p>\n<p><video controls=\"\" preload=\"metadata\" src=\"/abc12345/files/clip\"></video></p>\n<p>attachment://raw</p>\n"
+ },
+ {
+  "src": "Text with a <br> tag and trailing\\\nbackslash break.\n",
+  "go": "<p>Text with a  tag and trailing<br>\nbackslash break.</p>\n"
+ },
+ {
+  "src": "| a |\n|---|\n| <script>x</script> |\n| [js](javascript:1) |\n",
+  "go": "<table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>x</td>\n</tr>\n<tr>\n<td>js</td>\n</tr>\n</tbody>\n</table>\n"
+ },
+ {
+  "src": "| only | header |\n|---|---|\n",
+  "go": "<table>\n<thead>\n<tr>\n<th>only</th>\n<th>header</th>\n</tr>\n</thead>\n</table>\n"
+ },
+ {
+  "src": "- # heading item\n- ```\n  code in item\n  ```\n- plain\n\n  second para\n",
+  "go": "<ul>\n<li>\n<h1 id=\"heading-item\">heading item</h1>\n</li>\n<li>\n<pre><code>code in item\n</code></pre>\n</li>\n<li>\n<p>plain</p>\n<p>second para</p>\n</li>\n</ul>\n"
+ },
+ {
+  "src": "3. three\n4. four\n\n- [ ] loose task\n\n- [x] loose done\n",
+  "go": "<ol>\n<li>three</li>\n<li>four</li>\n</ol>\n<ul>\n<li>\n<p><input disabled=\"\" type=\"checkbox\"> loose task</p>\n</li>\n<li>\n<p><input checked=\"\" disabled=\"\" type=\"checkbox\"> loose done</p>\n</li>\n</ul>\n"
+ },
+ {
+  "src": "* a\n    * b\n        * c\n\ntext after\n\n> - quoted list\n> - item\n",
+  "go": "<ul>\n<li>a\n<ul>\n<li>b\n<ul>\n<li>c</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<p>text after</p>\n<blockquote>\n<ul>\n<li>quoted list</li>\n<li>item</li>\n</ul>\n</blockquote>\n"
+ },
+ {
+  "src": "Hello *world* and **bold** ~single~ and `a`b`c` \\\\ and <http://x.y> ![](empty.png)\n\n![alt with 'quote'](q.png)\n",
+  "go": "<p>Hello <em>world</em> and <strong>bold</strong> <del>single</del> and <code>a</code>b<code>c</code> \\ and <a href=\"http://x.y\" rel=\"nofollow\">http://x.y</a> <img src=\"empty.png\" alt=\"\"></p>\n<p><img src=\"q.png\" alt=\"alt with &#39;quote&#39;\"></p>\n"
+ },
+ {
+  "src": "Header\n\nCRLF line\r\nnext\r\n\n'single' \"double\" & < > done\n",
+  "go": "<p>Header</p>\n<p>CRLF line<br>\nnext</p>\n<p>&#39;single&#39; &#34;double&#34; &amp; &lt; &gt; done</p>\n"
+ },
+ {
+  "src": "[link *em* `code`](https://x.y/a_b?c=d&e=f)\n\n<https://x.y/?a=1&b=2>\n\nwww.commonmark.org/help\n",
+  "go": "<p><a href=\"https://x.y/a_b?c=d&amp;e=f\" rel=\"nofollow\">link <em>em</em> <code>code</code></a></p>\n<p><a href=\"https://x.y/?a=1&amp;b=2\" rel=\"nofollow\">https://x.y/?a=1&amp;b=2</a></p>\n<p><a href=\"http://www.commonmark.org/help\" rel=\"nofollow\">www.commonmark.org/help</a></p>\n"
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "image/png",
+    "content-length": "70",
+    "cache-control": "private, max-age=3600",
+    "etag": "\"497790947d4666760ce38f3c00e852c71fdb66cae849bae8e9ede352719e1581\"",
+    "x-content-type-options": "nosniff"
+  },
+  "body": {
+    "sha256": "497790947d4666760ce38f3c00e852c71fdb66cae849bae8e9ede352719e1581",
+    "length": 70
+  }
+}

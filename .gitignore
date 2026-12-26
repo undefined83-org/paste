@@ -1,0 +1,39 @@
+# Existing gitignore content + tmp/
+# Binaries
+/paste
+/server
+*.exe
+
+# Build artifacts
+/bin/
+/dist/
+
+# Local data
+/data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Env files
+.env
+.env.local
+*.local
+
+# Editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Go (the shared auth SDK release is vendored for reproducible installs)
+vendor/*
+!vendor/paste-auth-1.2.3.tgz
+
+# gofmt -w atomic-write turds that the sandbox can't unlink
+*.go.[0-9]*
+tmp/
+node_modules/
+build/
+.svelte-kit/
+.codegraph/
+src/lib/paraglide/

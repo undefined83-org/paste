@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "error": {
+        "code": -32601,
+        "message": "method not found: resources/list"
+      },
+      "id": 2,
+      "jsonrpc": "2.0"
+    }
+  }
+}

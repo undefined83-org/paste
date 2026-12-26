@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "id": "<n>",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "<BASE>/<M_txt>",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "content_type": "text/plain; charset=utf-8",
+          "created_at": "<TS>",
+          "filename": "a.txt",
+          "id": "<M_txt>",
+          "kind": "text",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<M_txt>/raw",
+          "size": 5,
+          "url": "<BASE>/<M_txt>",
+          "visibility": "unlisted"
+        }
+      }
+    }
+  }
+}

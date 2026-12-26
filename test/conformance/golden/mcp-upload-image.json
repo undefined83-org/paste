@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "id": "<n>",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "<BASE>/<M_img>",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "content_type": "image/png",
+          "created_at": "<TS>",
+          "filename": "i.png",
+          "id": "<M_img>",
+          "kind": "image",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<M_img>/raw",
+          "size": 70,
+          "url": "<BASE>/<M_img>",
+          "visibility": "public"
+        }
+      }
+    }
+  }
+}

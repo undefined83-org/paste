@@ -1,0 +1,28 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "attachments": [
+        {
+          "content_type": "text/plain",
+          "created_at": "<TS>",
+          "name": "second.txt",
+          "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990",
+          "size": 2,
+          "url": "<BASE>/<P_pub>/files/second.txt"
+        },
+        {
+          "content_type": "image/png",
+          "created_at": "<TS>",
+          "name": "shot.png",
+          "sha256": "497790947d4666760ce38f3c00e852c71fdb66cae849bae8e9ede352719e1581",
+          "size": 70,
+          "url": "<BASE>/<P_pub>/files/shot.png"
+        }
+      ]
+    }
+  }
+}

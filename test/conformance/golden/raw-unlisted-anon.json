@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "text/plain; charset=utf-8",
+    "content-length": "26",
+    "cache-control": "private, no-cache",
+    "etag": "\"<P_unl>.<sha16>.26\"",
+    "x-content-type-options": "nosniff"
+  },
+  "body": {
+    "text": "plain body <word>\n"
+  }
+}

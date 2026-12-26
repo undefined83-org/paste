@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "text/plain; charset=utf-8",
+    "content-length": "21",
+    "cache-control": "private, no-cache",
+    "etag": "\"<P_priv>.<sha16>.21\"",
+    "x-content-type-options": "nosniff"
+  },
+  "body": {
+    "text": "secret <word>"
+  }
+}

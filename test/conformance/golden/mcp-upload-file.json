@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "id": "<n>",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "<BASE>/<M_pdf>",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "content_type": "application/pdf",
+          "created_at": "<TS>",
+          "filename": "report.pdf",
+          "id": "<M_pdf>",
+          "kind": "file",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<M_pdf>/raw",
+          "size": 15,
+          "url": "<BASE>/<M_pdf>",
+          "visibility": "unlisted"
+        }
+      }
+    }
+  }
+}

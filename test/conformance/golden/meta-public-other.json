@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "text/plain; charset=utf-8",
+      "created_at": "<TS>",
+      "filename": "notes.md",
+      "id": "<P_pub>",
+      "kind": "text",
+      "language": "markdown",
+      "owner": "<alice>",
+      "protected": false,
+      "raw_url": "<BASE>/<P_pub>/raw",
+      "size": 78,
+      "url": "<BASE>/<P_pub>",
+      "visibility": "public"
+    }
+  }
+}

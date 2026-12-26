@@ -1,0 +1,21 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "content_type": "video/mp4",
+      "created_at": "<TS>",
+      "filename": "clip.qqq",
+      "id": "<P_sniff>",
+      "kind": "video",
+      "owner": "<alice>",
+      "protected": false,
+      "raw_url": "<BASE>/<P_sniff>/raw",
+      "size": 44,
+      "url": "<BASE>/<P_sniff>",
+      "visibility": "unlisted"
+    }
+  }
+}

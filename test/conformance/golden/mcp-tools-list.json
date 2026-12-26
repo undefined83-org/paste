@@ -1,0 +1,443 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "tools": [
+          {
+            "description": "Upload text content (logs, code, markdown, etc.) and return a shareable URL. Optionally password-protect it with `password` or `generate_password`.",
+            "inputSchema": {
+              "properties": {
+                "content": {
+                  "description": "Text content",
+                  "type": "string"
+                },
+                "expires_in": {
+                  "description": "Default 90d",
+                  "enum": [
+                    "1h",
+                    "1d",
+                    "7d",
+                    "30d",
+                    "90d",
+                    "permanent"
+                  ],
+                  "type": "string"
+                },
+                "filename": {
+                  "description": "Optional filename hint",
+                  "type": "string"
+                },
+                "generate_password": {
+                  "description": "Set true to protect the paste with a generated four-word passphrase instead of `password`. The passphrase is returned once in this result (`password`) and is not stored; always send it together with the link, in the same private message.",
+                  "type": "boolean"
+                },
+                "language": {
+                  "description": "Syntax language hint, e.g. go, js, log",
+                  "type": "string"
+                },
+                "password": {
+                  "description": "Optional password. Visitors then need it to see anything of the paste (view page, raw/download URLs, attachments, get_paste). Off by default; only a slow hash is stored, so it cannot be read back. A protected link is useless without its password: always send the password together with the link, in the same private message. Leave it off for anything shown inline (feeds, issues, newsletters).",
+                  "type": "string"
+                },
+                "slug": {
+                  "description": "Optional custom short-link slug. 3–40 lowercase letters, digits, hyphens; can't start/end with a hyphen or be all digits. Omit to auto-generate an 8-char ID.",
+                  "type": "string"
+                },
+                "visibility": {
+                  "description": "Public listed on /pastes; unlisted reachable only by short link (default); private visible only to the owner.",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "type": "object"
+            },
+            "name": "upload_text"
+          },
+          {
+            "description": "Upload an image (PNG, JPEG, GIF, WebP, screenshot) and return a viewable URL. content must be base64-encoded. Optionally password-protect it with `password` or `generate_password`.",
+            "inputSchema": {
+              "properties": {
+                "content": {
+                  "description": "Base64-encoded image bytes",
+                  "type": "string"
+                },
+                "content_type": {
+                  "description": "Override sniffed MIME type",
+                  "type": "string"
+                },
+                "expires_in": {
+                  "description": "Default 90d",
+                  "enum": [
+                    "1h",
+                    "1d",
+                    "7d",
+                    "30d",
+                    "90d",
+                    "permanent"
+                  ],
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "generate_password": {
+                  "description": "Set true to protect the paste with a generated four-word passphrase instead of `password`. The passphrase is returned once in this result (`password`) and is not stored; always send it together with the link, in the same private message.",
+                  "type": "boolean"
+                },
+                "password": {
+                  "description": "Optional password. Visitors then need it to see anything of the paste (view page, raw/download URLs, attachments, get_paste). Off by default; only a slow hash is stored, so it cannot be read back. A protected link is useless without its password: always send the password together with the link, in the same private message. Leave it off for anything shown inline (feeds, issues, newsletters).",
+                  "type": "string"
+                },
+                "slug": {
+                  "description": "Optional custom short-link slug. 3–40 lowercase letters, digits, hyphens; can't start/end with a hyphen or be all digits. Omit to auto-generate an 8-char ID.",
+                  "type": "string"
+                },
+                "visibility": {
+                  "description": "Public listed on /pastes; unlisted reachable only by short link (default); private visible only to the owner.",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "type": "object"
+            },
+            "name": "upload_image"
+          },
+          {
+            "description": "Upload a video (MP4, WebM, MOV) and return a viewable URL. The view page renders a full-screen <video> player. content must be base64-encoded, which adds a third to the size that counts against the request limit. Optionally password-protect it with `password` or `generate_password`.",
+            "inputSchema": {
+              "properties": {
+                "content": {
+                  "description": "Base64-encoded video bytes",
+                  "type": "string"
+                },
+                "content_type": {
+                  "description": "Override sniffed MIME type (e.g. video/mp4)",
+                  "type": "string"
+                },
+                "expires_in": {
+                  "description": "Default 90d",
+                  "enum": [
+                    "1h",
+                    "1d",
+                    "7d",
+                    "30d",
+                    "90d",
+                    "permanent"
+                  ],
+                  "type": "string"
+                },
+                "filename": {
+                  "description": "Optional filename hint, e.g. screen-recording.mp4",
+                  "type": "string"
+                },
+                "generate_password": {
+                  "description": "Set true to protect the paste with a generated four-word passphrase instead of `password`. The passphrase is returned once in this result (`password`) and is not stored; always send it together with the link, in the same private message.",
+                  "type": "boolean"
+                },
+                "password": {
+                  "description": "Optional password. Visitors then need it to see anything of the paste (view page, raw/download URLs, attachments, get_paste). Off by default; only a slow hash is stored, so it cannot be read back. A protected link is useless without its password: always send the password together with the link, in the same private message. Leave it off for anything shown inline (feeds, issues, newsletters).",
+                  "type": "string"
+                },
+                "slug": {
+                  "description": "Optional custom short-link slug. 3–40 lowercase letters, digits, hyphens; can't start/end with a hyphen or be all digits. Omit to auto-generate an 8-char ID.",
+                  "type": "string"
+                },
+                "visibility": {
+                  "description": "Public listed on /pastes; unlisted reachable only by short link (default); private visible only to the owner.",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "type": "object"
+            },
+            "name": "upload_video"
+          },
+          {
+            "description": "Upload an arbitrary file (base64-encoded) and return a download URL. Optionally password-protect it with `password` or `generate_password`.",
+            "inputSchema": {
+              "properties": {
+                "content": {
+                  "description": "Base64-encoded bytes",
+                  "type": "string"
+                },
+                "content_type": {
+                  "type": "string"
+                },
+                "expires_in": {
+                  "description": "Default 90d",
+                  "enum": [
+                    "1h",
+                    "1d",
+                    "7d",
+                    "30d",
+                    "90d",
+                    "permanent"
+                  ],
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "generate_password": {
+                  "description": "Set true to protect the paste with a generated four-word passphrase instead of `password`. The passphrase is returned once in this result (`password`) and is not stored; always send it together with the link, in the same private message.",
+                  "type": "boolean"
+                },
+                "password": {
+                  "description": "Optional password. Visitors then need it to see anything of the paste (view page, raw/download URLs, attachments, get_paste). Off by default; only a slow hash is stored, so it cannot be read back. A protected link is useless without its password: always send the password together with the link, in the same private message. Leave it off for anything shown inline (feeds, issues, newsletters).",
+                  "type": "string"
+                },
+                "slug": {
+                  "description": "Optional custom short-link slug. 3–40 lowercase letters, digits, hyphens; can't start/end with a hyphen or be all digits. Omit to auto-generate an 8-char ID.",
+                  "type": "string"
+                },
+                "visibility": {
+                  "description": "Public listed on /pastes; unlisted reachable only by short link (default); private visible only to the owner.",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content",
+                "filename"
+              ],
+              "type": "object"
+            },
+            "name": "upload_file"
+          },
+          {
+            "description": "Retrieve paste metadata, and inline text content if small. Returns URL, size, kind, protected, etc. A password-protected paste needs `password` unless you own it.",
+            "inputSchema": {
+              "properties": {
+                "id": {
+                  "description": "Paste ID (8 chars)",
+                  "type": "string"
+                },
+                "password": {
+                  "description": "Password of a password-protected paste (not needed by its owner).",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            },
+            "name": "get_paste"
+          },
+          {
+            "description": "List the caller's recent pastes, newest first.",
+            "inputSchema": {
+              "properties": {
+                "limit": {
+                  "default": 20,
+                  "maximum": 100,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "name": "list_pastes"
+          },
+          {
+            "description": "Delete a paste by ID. The caller must own it.",
+            "inputSchema": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            },
+            "name": "delete_paste"
+          },
+          {
+            "description": "Replace the text of a text paste you own. The URL stays the same, so a link you already shared shows the new content on reload. Visibility, expiry, password and attachments are unchanged.",
+            "inputSchema": {
+              "properties": {
+                "content": {
+                  "description": "New text content (replaces the old)",
+                  "type": "string"
+                },
+                "filename": {
+                  "description": "Optional new filename",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Paste ID or slug",
+                  "type": "string"
+                },
+                "language": {
+                  "description": "Optional new syntax language hint",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "content"
+              ],
+              "type": "object"
+            },
+            "name": "update_paste"
+          },
+          {
+            "description": "Attach a file (image, log snippet, etc.) to an existing paste so a single markdown report can reference multiple inline images. Reference the attachment from the markdown body with `![alt](attachment://NAME)` or `[label](attachment://NAME)`; the renderer rewrites those URLs to the served path. Caller must own the paste. Any number of attachments; names must match [a-z0-9][a-z0-9._-]* (e.g. 'screenshot-1.png').",
+            "inputSchema": {
+              "properties": {
+                "content": {
+                  "description": "Base64-encoded bytes.",
+                  "type": "string"
+                },
+                "content_type": {
+                  "description": "Override sniffed MIME type",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Attachment name — also used as the filename and the `attachment://` reference. Lowercase, 1-128 chars.",
+                  "type": "string"
+                },
+                "paste_id": {
+                  "description": "Target paste ID",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "paste_id",
+                "name",
+                "content"
+              ],
+              "type": "object"
+            },
+            "name": "add_attachment"
+          },
+          {
+            "description": "List the attachments on a paste. Returns name, size, content type, and the served URL for each. A password-protected paste needs `password` unless you own it.",
+            "inputSchema": {
+              "properties": {
+                "password": {
+                  "description": "Password of a password-protected paste (not needed by its owner).",
+                  "type": "string"
+                },
+                "paste_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "paste_id"
+              ],
+              "type": "object"
+            },
+            "name": "list_attachments"
+          },
+          {
+            "description": "Remove a named attachment from a paste. Caller must own the paste.",
+            "inputSchema": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "paste_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "paste_id",
+                "name"
+              ],
+              "type": "object"
+            },
+            "name": "delete_attachment"
+          },
+          {
+            "description": "Convert a paste's file or one of its attachments to another format (image: jpeg, png, webp; audio: mp3, aac, opus, flac, wav; video: h264, mp4 from GIF, gif from short MP4; GET /api/convert/formats lists what this server offers). The result is added as a new attachment. Caller must own the paste. Returns the job; poll convert_status.",
+            "inputSchema": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "source": {
+                  "description": "Attachment name; empty or omitted = the paste's own file",
+                  "type": "string"
+                },
+                "to": {
+                  "description": "Target format id, e.g. jpeg, mp3, gif",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "to"
+              ],
+              "type": "object"
+            },
+            "name": "convert"
+          },
+          {
+            "description": "Where a conversion job stands: queued (with position), running (progress 0..1), done (with the output attachment), failed or cancelled.",
+            "inputSchema": {
+              "properties": {
+                "job_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "type": "object"
+            },
+            "name": "convert_status"
+          },
+          {
+            "description": "Cancel a queued or running conversion job. A cancelled job writes nothing.",
+            "inputSchema": {
+              "properties": {
+                "job_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "type": "object"
+            },
+            "name": "convert_cancel"
+          }
+        ]
+      }
+    }
+  }
+}

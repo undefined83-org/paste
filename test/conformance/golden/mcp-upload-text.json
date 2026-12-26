@@ -1,0 +1,35 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "id": "<n>",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "<BASE>/<mcp-slug>",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "content_type": "text/plain; charset=utf-8",
+          "created_at": "<TS>",
+          "expires_at": "<TS>",
+          "filename": "m.md",
+          "id": "<mcp-slug>",
+          "kind": "text",
+          "language": "markdown",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<mcp-slug>/raw",
+          "size": 21,
+          "url": "<BASE>/<mcp-slug>",
+          "visibility": "public"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "error": "invalid expiry; use 1h, 1d, 7d, 30d, or permanent"
+    }
+  }
+}

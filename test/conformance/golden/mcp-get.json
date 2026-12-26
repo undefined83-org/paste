@@ -1,0 +1,12 @@
+{
+  "status": 405,
+  "headers": {
+    "content-type": "text/plain; charset=utf-8",
+    "content-length": "50",
+    "x-content-type-options": "nosniff",
+    "allow": "POST"
+  },
+  "body": {
+    "text": "GET not supported on /mcp; use POST with JSON-RPC\n"
+  }
+}

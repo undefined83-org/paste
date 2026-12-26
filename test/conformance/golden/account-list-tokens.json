@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "tokens": [
+        {
+          "created_at": "<TS>",
+          "expires_at": "<TS>",
+          "hash": "<alice-hash>",
+          "last_used": "<TS>",
+          "name": "conformance",
+          "scopes": [
+            "read",
+            "write"
+          ],
+          "user_id": "local:<alice>"
+        }
+      ]
+    }
+  }
+}

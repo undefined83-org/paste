@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "html": "<h1 id=\"conformance\">Conformance</h1>\n<p>Hello <strong>world</strong> <word></p>\n<p><img src=\"/<P_pub>/files/shot.png\" alt=\"shot\"></p>\n"
+    }
+  }
+}

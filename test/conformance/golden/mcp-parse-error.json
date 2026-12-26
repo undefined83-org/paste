@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "error": {
+        "code": -32700,
+        "message": "parse: <detail>"
+      },
+      "jsonrpc": "2.0"
+    }
+  }
+}

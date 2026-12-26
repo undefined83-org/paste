@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "json": {
+      "id": "<n>",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "<BASE>/<M_vid>",
+            "type": "text"
+          }
+        ],
+        "structuredContent": {
+          "content_type": "video/mp4",
+          "created_at": "<TS>",
+          "filename": "clip.mp4",
+          "id": "<M_vid>",
+          "kind": "video",
+          "owner": "<alice>",
+          "protected": false,
+          "raw_url": "<BASE>/<M_vid>/raw",
+          "size": 44,
+          "url": "<BASE>/<M_vid>",
+          "visibility": "unlisted"
+        }
+      }
+    }
+  }
+}
