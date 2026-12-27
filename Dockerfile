@@ -33,6 +33,7 @@ RUN npm run build \
 
 # ---- runtime -------------------------------------------------------------
 FROM ${NODE_IMAGE}
+LABEL io.modelcontextprotocol.server.name="io.github.undefined83-org/paste"
 ENV NODE_ENV=production
 WORKDIR /app
 

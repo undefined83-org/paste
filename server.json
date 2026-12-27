@@ -1,0 +1,54 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.undefined83-org/paste",
+  "title": "Paste",
+  "description": "Self-hosted artifact server with secret redaction, E2EE links, media, and native MCP server.",
+  "version": "0.1.1",
+  "repository": {
+    "url": "https://github.com/undefined83-org/paste",
+    "source": "github",
+    "id": "1513094294"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/undefined83-org/paste:0.1.1",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      },
+      "environmentVariables": [
+        {
+          "name": "SESSION_SECRET",
+          "description": "Signing secret for sessions and unlock cookies (at least 32 bytes).",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "PASTE_ADMIN_BOOTSTRAP_TOKEN",
+          "description": "Optional token seeded as the first local admin API/MCP bearer token on startup.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "PUBLIC_URL",
+          "description": "Externally reachable base URL (set to your https:// origin behind a reverse proxy).",
+          "isRequired": false,
+          "default": "http://localhost:8080"
+        },
+        {
+          "name": "TRUST_PROXY",
+          "description": "Set to true when terminating TLS at a reverse proxy so X-Forwarded-* headers are honored.",
+          "isRequired": false,
+          "default": "false"
+        },
+        {
+          "name": "PASTE_SECRET_REDACTION_ENABLED",
+          "description": "Scrub high-confidence secrets, API keys, and tokens from text pastes before storage.",
+          "isRequired": false,
+          "default": "true"
+        }
+      ]
+    }
+  ]
+}

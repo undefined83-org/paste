@@ -30,6 +30,44 @@ docker compose up -d
 
 For team SSO, set the six `OIDC_*` variables in `.env` (Authelia, Authentik, Keycloak, Zitadel, Entra, Okta) and register `${PUBLIC_URL}/auth/oidc/callback`.
 
+### Put Paste behind HTTPS (required for HTTPS-only MCP clients)
+
+Many MCP clients require `https://` for remote HTTP endpoints (`/mcp`). Terminate TLS at a reverse proxy in front of port `8080` and set both `PUBLIC_URL` and `TRUST_PROXY` in `.env`:
+
+```dotenv
+PUBLIC_URL=https://paste.example.com
+TRUST_PROXY=true
+```
+
+Restart after editing `.env` (`docker compose up -d`).
+
+**Caddy (`Caddyfile`):**
+
+```caddy
+paste.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+**Nginx:**
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name paste.example.com;
+    # ssl_certificate / ssl_certificate_key ...
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+    }
+}
+```
+
 ## Connect AI coding agents over MCP
 
 Add Paste's streamable HTTP MCP endpoint (`/mcp`) using your bootstrap or minted API token:
