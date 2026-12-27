@@ -7,10 +7,15 @@ const req = (path = '/abc', ae = 'gzip, deflate, br', method = 'GET') => new Req
 const res = (body: string, headers: Record<string, string> = {}, status = 200) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', ...headers } });
 
 describe('compress (paste#25)', () => {
-  it('picks brotli, then gzip, honouring q=0', () => {
+  it('negotiates br/gzip/identity honouring q-values, preferred tie-break, and q=0', () => {
     expect(pickEncoding('gzip, deflate, br')).toBe('br');
+    expect(pickEncoding('gzip, deflate, br, zstd')).toBe('br');
+    expect(pickEncoding('gzip;q=1.0, br;q=0.1')).toBe('gzip');
+    expect(pickEncoding('identity;q=1, br;q=0.5, gzip;q=0.5')).toBeNull();
     expect(pickEncoding('gzip, br;q=0')).toBe('gzip');
+    expect(pickEncoding('br, *;q=0')).toBe('br');
     expect(pickEncoding('identity')).toBeNull();
+    expect(pickEncoding('*;q=0')).toBeNull();
     expect(pickEncoding(null)).toBeNull();
   });
 
@@ -52,9 +57,11 @@ describe('compress (paste#25)', () => {
 
   it('refusing identity gets a compressed body, even a small one (#29)', async () => {
     expect(refusesIdentity('gzip, identity;q=0')).toBe(true);
+    expect(refusesIdentity('br, *;q=0')).toBe(true);
     expect(refusesIdentity('*;q=0')).toBe(true);
     expect(refusesIdentity('*;q=0, identity')).toBe(false);
     expect(refusesIdentity('gzip')).toBe(false);
+    expect(refusesIdentity(null)).toBe(false);
     const small = await compress(req('/abc', 'gzip, identity;q=0'), res('<p>hi</p>'));
     expect(small.headers.get('content-encoding')).toBe('gzip');
     expect(gunzipSync(Buffer.from(await small.arrayBuffer())).toString()).toBe('<p>hi</p>');

@@ -19,6 +19,7 @@
 // secret page must never be compressed to satisfy it.
 import { promisify } from 'node:util';
 import zlib from 'node:zlib';
+import Negotiator from 'negotiator';
 import { deLocalizeUrl } from '#lib/paraglide/runtime.js';
 
 const brotli = promisify(zlib.brotliCompress);
@@ -29,28 +30,23 @@ export const MIN_BYTES = 1024;
 const COMPRESSIBLE = /^(text\/(html|plain|css|javascript|markdown|csv|xml)|application\/(json|javascript|xml|manifest\+json)|image\/svg\+xml)\b/;
 const SECRET_PAGES = /^\/(account|agents)(\/|$)/;
 
-function accepted(acceptEncoding: string | null): Map<string, number> {
-  const m = new Map<string, number>();
-  for (const part of (acceptEncoding ?? '').toLowerCase().split(',')) {
-    const [name, ...params] = part.trim().split(';');
-    if (!name) continue;
-    const q = params.map((p) => /^\s*q=([\d.]+)\s*$/.exec(p)).find(Boolean);
-    m.set(name.trim(), q ? Number(q[1]) : 1);
-  }
-  return m;
+interface NegotiatorWithOptions {
+  encoding(available: string[], options?: { preferred?: string[] }): string | undefined;
+  encodings(available: string[]): string[];
 }
 
-/** The encoding to use for this request, or null. Quality values of 0 mean "not acceptable". */
+/** The encoding to use for this request, or null. Delegates RFC 9110 §12.5.3 negotiation to negotiator. */
 export function pickEncoding(acceptEncoding: string | null): 'br' | 'gzip' | null {
-  const a = accepted(acceptEncoding);
-  const ok = (e: string) => (a.get(e) ?? a.get('*') ?? 0) > 0;
-  return ok('br') ? 'br' : ok('gzip') ? 'gzip' : null;
+  if (!acceptEncoding) return null;
+  const n = new Negotiator({ headers: { 'accept-encoding': acceptEncoding } }) as unknown as NegotiatorWithOptions;
+  const chosen = n.encoding(['br', 'gzip', 'identity'], { preferred: ['br', 'gzip'] });
+  return chosen === 'br' || chosen === 'gzip' ? chosen : null;
 }
 
 /** Whether the client refuses an unencoded body: identity;q=0, or *;q=0 without naming identity. */
 export function refusesIdentity(acceptEncoding: string | null): boolean {
-  const a = accepted(acceptEncoding);
-  return (a.get('identity') ?? (a.get('*') === 0 ? 0 : 1)) === 0;
+  if (!acceptEncoding) return false;
+  return new Negotiator({ headers: { 'accept-encoding': acceptEncoding } }).encodings(['identity']).length === 0;
 }
 
 /** The decoded, de-localized pathname SvelteKit routes by (reroute + decode_pathname). */
